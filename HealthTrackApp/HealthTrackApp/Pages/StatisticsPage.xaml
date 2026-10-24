@@ -50,36 +50,44 @@
 
                     <Grid ColumnDefinitions="auto,auto,auto,auto" ColumnSpacing="2">
                         <Button
+                            x:Name="WeekButton"
                             Grid.Column="0"
                             Padding="10,8"
                             BackgroundColor="{StaticResource PrimaryDark}"
+                            Clicked="OnWeekButtonClicked"
                             CornerRadius="10"
                             FontSize="13"
                             HeightRequest="40"
                             Text="1 Week"
                             TextColor="White" />
                         <Button
+                            x:Name="MonthButton"
                             Grid.Column="1"
                             Padding="10,8"
                             BackgroundColor="Transparent"
+                            Clicked="OnMonthButtonClicked"
                             CornerRadius="10"
                             FontSize="13"
                             HeightRequest="40"
                             Text="1 Month"
                             TextColor="{StaticResource PrimaryDarkText}" />
                         <Button
+                            x:Name="YearButton"
                             Grid.Column="2"
                             Padding="10,8"
                             BackgroundColor="Transparent"
+                            Clicked="OnYearButtonClicked"
                             CornerRadius="10"
                             FontSize="13"
                             HeightRequest="40"
                             Text="1 Year"
                             TextColor="{StaticResource PrimaryDarkText}" />
                         <Button
+                            x:Name="AllTimeButton"
                             Grid.Column="3"
                             Padding="10,8"
                             BackgroundColor="Transparent"
+                            Clicked="OnAllTimeButtonClicked"
                             CornerRadius="10"
                             FontSize="13"
                             HeightRequest="40"

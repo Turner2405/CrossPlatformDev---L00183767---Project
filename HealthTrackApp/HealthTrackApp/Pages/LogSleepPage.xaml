@@ -1,12 +1,420 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="HealthTrackApp.Pages.LogSleepPage"
-             Title="LogSleepPage">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+<ContentPage
+    x:Class="HealthTrackApp.Pages.LogSleepPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="LogSleepPage">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="20" Spacing="20">
+
+                <VerticalStackLayout Spacing="4">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="28"
+                        Text="My Sleep"
+                        TextColor="{StaticResource PrimaryDark}" />
+
+                    <Label
+                        FontSize="14"
+                        Text="Tracking Sleep, Night by Night"
+                        TextColor="{StaticResource Primary}" />
+                </VerticalStackLayout>
+                <Grid
+                    ColumnDefinitions="auto"
+                    HorizontalOptions="Center"
+                    RowDefinitions="auto,auto,auto"
+                    RowSpacing="10">
+                    <Button
+                        Grid.Row="0"
+                        Padding="14"
+                        BackgroundColor="#BFA5F0"
+                        CornerRadius="14"
+                        FontAttributes="Bold"
+                        FontSize="20"
+                        HeightRequest="65"
+                        HorizontalOptions="Fill"
+                        ImageSource="pluspurple.png"
+                        Text="Log Sleep"
+                        TextColor="Purple" />
+                    <Label
+                        Grid.Row="1"
+                        Grid.Column="0"
+                        FontAttributes="Bold"
+                        FontSize="20"
+                        HorizontalOptions="Center"
+                        Text="Average Sleep"
+                        TextColor="{StaticResource Primary}" />
+
+
+
+                    <HorizontalStackLayout
+                        Grid.Row="3"
+                        HorizontalOptions="Center"
+                        Spacing="10"
+                        VerticalOptions="Center">
+
+                        <Border
+                            Grid.Row="2"
+                            Grid.Column="0"
+                            Padding="5"
+                            BackgroundColor="White"
+                            HeightRequest="150"
+                            Shadow="grey 0 0"
+                            Stroke="Purple"
+                            StrokeShape="RoundRectangle 20"
+                            StrokeThickness="6"
+                            WidthRequest="170">
+
+                            <Grid
+                                Padding="10"
+                                ColumnDefinitions="*,45"
+                                ColumnSpacing="20"
+                                RowDefinitions="auto,auto"
+                                RowSpacing="10"
+                                VerticalOptions="Center">
+
+                                <HorizontalStackLayout Grid.Column="0" Spacing="0">
+
+
+                                    <!--  the labels will be replaced with the variables during the backend completion  -->
+                                    <Label
+                                        FontAttributes="Bold"
+                                        FontSize="50"
+                                        Text="7"
+                                        TextColor="MediumPurple"
+                                        VerticalOptions="Center" />
+
+                                    <Label
+                                        FontAttributes="Bold"
+                                        FontSize="15"
+                                        Text="hrs"
+                                        TextColor="MediumPurple"
+                                        VerticalOptions="End" />
+                                    <Label
+                                        FontAttributes="Bold"
+                                        FontSize="50"
+                                        Text="45"
+                                        TextColor="MediumPurple"
+                                        VerticalOptions="Center" />
+
+                                    <Label
+                                        FontAttributes="Bold"
+                                        FontSize="15"
+                                        Text="min"
+                                        TextColor="MediumPurple"
+                                        VerticalOptions="End" />
+
+                                </HorizontalStackLayout>
+
+                                <!--<Image
+                                    Grid.Row="1"
+                                    Grid.Column="0"
+                                    HorizontalOptions="End"
+                                    Source="downwards.png" />-->
+                                <Label
+                                    Grid.Row="1"
+                                    Grid.Column="0"
+                                    Grid.ColumnSpan="2"
+                                    Padding="20,0,0,0"
+                                    FontSize="15"
+                                    HorizontalOptions="Start"
+                                    Text="Goal: 8 hours"
+                                    TextColor="MediumBlue"
+                                    VerticalOptions="Center"
+                                    WidthRequest="150" />
+                            </Grid>
+                        </Border>
+
+
+
+                    </HorizontalStackLayout>
+                </Grid>
+                <Grid>
+                    <VerticalStackLayout Spacing="5">
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="20"
+                            Text="Previous Sleep Records"
+                            TextColor="{StaticResource Primary}" />
+                        <Border
+                            Padding="0"
+                            BackgroundColor="White"
+                            Stroke="#DDEFEF"
+                            StrokeShape="RoundRectangle 18"
+                            StrokeThickness="1.5">
+
+                            <Grid ColumnDefinitions="6,*">
+
+
+                                <Border
+                                    Grid.Column="0"
+                                    BackgroundColor="MediumPurple"
+                                    StrokeShape="RoundRectangle 3"
+                                    StrokeThickness="0" />
+
+                                <!--  details  -->
+                                <Grid
+                                    Grid.Column="1"
+                                    Padding="14"
+                                    ColumnDefinitions="68,*,Auto"
+                                    ColumnSpacing="14"
+                                    VerticalOptions="Center">
+
+                                    <Border
+                                        Grid.Column="0"
+                                        BackgroundColor="#D2F0E9"
+                                        HeightRequest="64"
+                                        StrokeShape="RoundRectangle 32"
+                                        StrokeThickness="0"
+                                        VerticalOptions="Center"
+                                        WidthRequest="64">
+
+                                        <Image
+                                            HeightRequest="50"
+                                            Source="moon.png"
+                                            WidthRequest="40" />
+
+                                    </Border>
+
+                                    <!--  Activity information  -->
+                                    <VerticalStackLayout
+                                        Grid.Column="1"
+                                        Spacing="6"
+                                        VerticalOptions="Center">
+
+                                        <Label
+                                            FontAttributes="Bold"
+                                            FontSize="25"
+                                            HorizontalOptions="Center"
+                                            Text="7 hrs 45 mins"
+                                            TextColor="MediumPurple" />
+                                        <Label
+                                            Grid.Column="2"
+                                            FontAttributes="Bold"
+                                            FontSize="10"
+                                            HorizontalOptions="Center"
+                                            Text="Friday | 23/10/2026"
+                                            TextColor="Purple"
+                                            VerticalOptions="Center" />
+
+
+                                    </VerticalStackLayout>
+
+                                </Grid>
+                            </Grid>
+                        </Border>
+                        <Border
+                            Padding="0"
+                            BackgroundColor="White"
+                            Stroke="#DDEFEF"
+                            StrokeShape="RoundRectangle 18"
+                            StrokeThickness="1.5">
+
+                            <Grid ColumnDefinitions="6,*">
+
+
+                                <Border
+                                    Grid.Column="0"
+                                    BackgroundColor="MediumPurple"
+                                    StrokeShape="RoundRectangle 3"
+                                    StrokeThickness="0" />
+
+                                <!--  details  -->
+                                <Grid
+                                    Grid.Column="1"
+                                    Padding="14"
+                                    ColumnDefinitions="68,*,Auto"
+                                    ColumnSpacing="14"
+                                    VerticalOptions="Center">
+
+                                    <Border
+                                        Grid.Column="0"
+                                        BackgroundColor="#D2F0E9"
+                                        HeightRequest="64"
+                                        StrokeShape="RoundRectangle 32"
+                                        StrokeThickness="0"
+                                        VerticalOptions="Center"
+                                        WidthRequest="64">
+
+                                        <Image
+                                            HeightRequest="50"
+                                            Source="moon.png"
+                                            WidthRequest="40" />
+
+                                    </Border>
+
+                                    <!--  Activity information  -->
+                                    <VerticalStackLayout
+                                        Grid.Column="1"
+                                        Spacing="6"
+                                        VerticalOptions="Center">
+
+                                        <Label
+                                            FontAttributes="Bold"
+                                            FontSize="25"
+                                            HorizontalOptions="Center"
+                                            Text="6 hrs 35 mins"
+                                            TextColor="MediumPurple" />
+                                        <Label
+                                            Grid.Column="2"
+                                            FontAttributes="Bold"
+                                            FontSize="10"
+                                            HorizontalOptions="Center"
+                                            Text="Thursday | 22/10/2026"
+                                            TextColor="Purple"
+                                            VerticalOptions="Center" />
+
+
+                                    </VerticalStackLayout>
+
+                                </Grid>
+                            </Grid>
+                        </Border>
+                        <Border
+                            Padding="0"
+                            BackgroundColor="White"
+                            Stroke="#DDEFEF"
+                            StrokeShape="RoundRectangle 18"
+                            StrokeThickness="1.5">
+
+                            <Grid ColumnDefinitions="6,*">
+
+
+                                <Border
+                                    Grid.Column="0"
+                                    BackgroundColor="MediumPurple"
+                                    StrokeShape="RoundRectangle 3"
+                                    StrokeThickness="0" />
+
+                                <!--  details  -->
+                                <Grid
+                                    Grid.Column="1"
+                                    Padding="14"
+                                    ColumnDefinitions="68,*,Auto"
+                                    ColumnSpacing="14"
+                                    VerticalOptions="Center">
+
+                                    <Border
+                                        Grid.Column="0"
+                                        BackgroundColor="#D2F0E9"
+                                        HeightRequest="64"
+                                        StrokeShape="RoundRectangle 32"
+                                        StrokeThickness="0"
+                                        VerticalOptions="Center"
+                                        WidthRequest="64">
+
+                                        <Image
+                                            HeightRequest="50"
+                                            Source="moon.png"
+                                            WidthRequest="40" />
+
+                                    </Border>
+
+                                    <!--  Activity information  -->
+                                    <VerticalStackLayout
+                                        Grid.Column="1"
+                                        Spacing="6"
+                                        VerticalOptions="Center">
+
+                                        <Label
+                                            FontAttributes="Bold"
+                                            FontSize="25"
+                                            HorizontalOptions="Center"
+                                            Text="7 hrs 15 mins"
+                                            TextColor="MediumPurple" />
+                                        <Label
+                                            Grid.Column="2"
+                                            FontAttributes="Bold"
+                                            FontSize="10"
+                                            HorizontalOptions="Center"
+                                            Text="Wednesday | 21/10/2026"
+                                            TextColor="Purple"
+                                            VerticalOptions="Center" />
+
+
+                                    </VerticalStackLayout>
+
+                                </Grid>
+                            </Grid>
+                        </Border>
+                        <Border
+                            Padding="0"
+                            BackgroundColor="White"
+                            Stroke="#DDEFEF"
+                            StrokeShape="RoundRectangle 18"
+                            StrokeThickness="1.5">
+
+                            <Grid ColumnDefinitions="6,*">
+
+
+                                <Border
+                                    Grid.Column="0"
+                                    BackgroundColor="MediumPurple"
+                                    StrokeShape="RoundRectangle 3"
+                                    StrokeThickness="0" />
+
+                                <!--  details  -->
+                                <Grid
+                                    Grid.Column="1"
+                                    Padding="14"
+                                    ColumnDefinitions="68,*,Auto"
+                                    ColumnSpacing="14"
+                                    VerticalOptions="Center">
+
+                                    <Border
+                                        Grid.Column="0"
+                                        BackgroundColor="#D2F0E9"
+                                        HeightRequest="64"
+                                        StrokeShape="RoundRectangle 32"
+                                        StrokeThickness="0"
+                                        VerticalOptions="Center"
+                                        WidthRequest="64">
+
+                                        <Image
+                                            HeightRequest="50"
+                                            Source="moon.png"
+                                            WidthRequest="40" />
+
+                                    </Border>
+
+                                    <!--  Activity information  -->
+                                    <VerticalStackLayout
+                                        Grid.Column="1"
+                                        Spacing="6"
+                                        VerticalOptions="Center">
+
+                                        <Label
+                                            FontAttributes="Bold"
+                                            FontSize="25"
+                                            HorizontalOptions="Center"
+                                            Text="9 hrs 25 mins"
+                                            TextColor="MediumPurple" />
+                                        <Label
+                                            Grid.Column="2"
+                                            FontAttributes="Bold"
+                                            FontSize="10"
+                                            HorizontalOptions="Center"
+                                            Text="Tuesday | 20/10/2026"
+                                            TextColor="Purple"
+                                            VerticalOptions="Center" />
+
+
+                                    </VerticalStackLayout>
+
+                                </Grid>
+                            </Grid>
+                        </Border>
+
+
+
+
+
+                    </VerticalStackLayout>
+                </Grid>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
 </ContentPage>

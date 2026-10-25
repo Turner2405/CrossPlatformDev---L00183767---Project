@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="HealthTrackApp.Pages.HelpPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="HelpPage">
+    <Shell.TitleView>
+        <Grid
+            Padding="10"
+            ColumnDefinitions="*,auto,auto,auto"
+            ColumnSpacing="10"
+            HeightRequest="70"
+            HorizontalOptions="Start"
+            WidthRequest="400">
+            <Label
+                Grid.Column="0"
+                FontAttributes="Bold"
+                FontSize="24"
+                Text="Help and FAQs"
+                TextColor="{StaticResource Secondary}"
+                VerticalOptions="Center" />
+
+
+        </Grid>
+    </Shell.TitleView>
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+            <VerticalStackLayout Spacing="8">
+
+                <Label
+                    FontAttributes="Bold"
+                    FontSize="28"
+                    Text="Help and Support"
+                    TextColor="{StaticResource SecondaryDarkText}" />
+
+                <Label
+                    FontSize="14"
+                    Text="Find answers to common questions about using HealthTrack."
+                    TextColor="Gray" />
+
+            </VerticalStackLayout>
+            <Border
+                Padding="18"
+                BackgroundColor="#DFD8F7"
+                StrokeShape="RoundRectangle 18"
+                StrokeThickness="0">
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="20"
+                        Text="Getting Started?"
+                        TextColor="Purple" />
+
+                    <Label
+                        FontSize="14"
+                        Text="New to HealthTrack? Start by setting up your profile. This will allow you to record your measurements and create your first health goal."
+                        TextColor="MediumPurple" />
+
+                </VerticalStackLayout>
+            </Border>
+            <Label
+                FontAttributes="Bold"
+                FontSize="22"
+                Text="Frequently Asked Questions"
+                TextColor="{StaticResource SecondaryDarkText}" />
+            <Border
+                Padding="16"
+                BackgroundColor="#F0F9F8"
+                Stroke="#D5E8E6"
+                StrokeShape="RoundRectangle 14">
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="16"
+                        Text="How do I add a measurement?"
+                        TextColor="#075456" />
+
+                    <Label
+                        FontSize="14"
+                        Text="You can add a measurement by clicking on Measurement button from the dashboard Quick Actions. Once on the Measurement Page, Click Log Measurement and the details!"
+                        TextColor="#555555" />
+
+                </VerticalStackLayout>
+
+            </Border>
+            <Border
+                Padding="16"
+                BackgroundColor="#F0F9F8"
+                Stroke="#D5E8E6"
+                StrokeShape="RoundRectangle 14">
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="16"
+                        Text="How do I add a Goal?"
+                        TextColor="#075456" />
+
+                    <Label
+                        FontSize="14"
+                        Text="You can add a goal by clicking the goal page on the tab bar at the bottom of the screen. Sroll to the bottom and there is an add goal button. Enter the goal details and start tracking your progress!"
+                        TextColor="#555555" />
+
+                </VerticalStackLayout>
+
+            </Border>
+            <Border
+                Padding="16"
+                BackgroundColor="#F0F9F8"
+                Stroke="#D5E8E6"
+                StrokeShape="RoundRectangle 14">
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="16"
+                        Text="How do I Log my Sleep?"
+                        TextColor="#075456" />
+
+                    <Label
+                        FontSize="14"
+                        Text="You can log your sleep by clicking the Sleep button in the dashboard Quick actions section. This will bring you to the sleep page where clicking Log Sleep will allow you to track your sleep!"
+                        TextColor="#555555" />
+
+                </VerticalStackLayout>
+            </Border>
+            <Border
+                Padding="18"
+                BackgroundColor="#DFD8F7"
+                StrokeShape="RoundRectangle 18"
+                StrokeThickness="0">
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="20"
+                        Text="Is your question not here?"
+                        TextColor="Purple" />
+
+                    <Label
+                        FontSize="14"
+                        Text="Contact the support team with any questions or queries you have, Don't be shy drop us an email and we will get back to you asap!"
+                        TextColor="MediumPurple" />
+                    <Label
+                        FontSize="14"
+                        Text="Support Email: L00183767@atu.ie "
+                        TextColor="MediumPurple" />
+
+                </VerticalStackLayout>
+            </Border>
+
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

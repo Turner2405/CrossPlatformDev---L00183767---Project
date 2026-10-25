@@ -7,8 +7,12 @@ public partial class SettingsPage : ContentPage
 		InitializeComponent();
 	}
 
-    public async void OnProfileClicked()
+    public async void OnProfileClicked(object sender, EventArgs e)
     {
         await Shell.Current.GoToAsync("ProfilePage");
+    }
+    public async void OnHelpPageClicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync("HelpPage");
     }
 }

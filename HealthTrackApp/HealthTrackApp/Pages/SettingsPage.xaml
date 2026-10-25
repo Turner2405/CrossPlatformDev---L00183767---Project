@@ -23,6 +23,7 @@
             <ImageButton
                 Grid.Row="0"
                 Grid.Column="4"
+                Clicked="OnProfileClicked"
                 HeightRequest="50"
                 HorizontalOptions="End"
                 Source="profile.png"
@@ -172,8 +173,8 @@
                                 VerticalOptions="Center">
 
                                 <Picker.Items>
-                                    <x:String>Kilometres</x:String>
-                                    <x:String>Miles</x:String>
+                                    <x:String>Kilometres (km)</x:String>
+                                    <x:String>Miles (mi)</x:String>
                                 </Picker.Items>
                             </Picker>
                         </Border>
@@ -219,8 +220,8 @@
                                 VerticalOptions="Center">
 
                                 <Picker.Items>
-                                    <x:String>Kilograms</x:String>
-                                    <x:String>Pounds</x:String>
+                                    <x:String>Kilograms (kg)</x:String>
+                                    <x:String>Pounds (lbs)</x:String>
                                 </Picker.Items>
                             </Picker>
                         </Border>
@@ -260,15 +261,16 @@
                         Grid.Column="1"
                         Spacing="3"
                         VerticalOptions="Center">
-                        <Label
+                        <Button
+                            Padding="0,0,0,0"
+                            BackgroundColor="Transparent"
+                            Clicked="OnHelpPageClicked"
                             FontAttributes="Bold"
                             FontSize="16"
+                            HorizontalOptions="Start"
                             Text="Help and FAQ"
                             TextColor="#242424" />
-                        <Label
-                            FontSize="13"
-                            Text="Find answers to common questions"
-                            TextColor="#777777" />
+
                     </VerticalStackLayout>
 
                 </Grid>

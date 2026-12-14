@@ -3,646 +3,460 @@
     x:Class="HealthTrackApp.Pages.DashBoard"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    BackgroundColor="White">
+    BackgroundColor="{AppThemeBinding Light={StaticResource PageBackground},
+                                      Dark={StaticResource OffBlack}}">
 
+    <ScrollView>
+        <VerticalStackLayout Padding="12" Spacing="12">
 
-    <Grid RowDefinitions="*,auto">
-        <ScrollView>
+            <!--  Daily Report title  -->
+            <VerticalStackLayout Spacing="4">
+                <Label Style="{StaticResource PageTitle}" Text="Good Morning Ryan!" />
+                <Label Style="{StaticResource Description}" Text="Here is your daily report." />
+            </VerticalStackLayout>
 
-            <VerticalStackLayout Padding="10,0" Spacing="18">
+            <!--  Report Squares for steps,calories,sleep,heart rate  -->
+            <Grid
+                ColumnDefinitions="*,*"
+                ColumnSpacing="10"
+                RowDefinitions="Auto,Auto"
+                RowSpacing="10">
 
-                <!--  Daily Report title  -->
-                <Grid
-                    Padding="15"
-                    ColumnDefinitions="*,*"
-                    ColumnSpacing="10"
-                    RowDefinitions="*,*,*,*,*"
-                    RowSpacing="10">
-                    <Label
-                        Grid.Row="0"
-                        FontAttributes="Bold"
-                        FontSize="18"
-                        TextColor="{StaticResource PrimaryDark}">
-                        Good Morning Ryan!
-                    </Label>
-                    <Label
-                        Grid.Row="1"
-                        FontAttributes="Bold"
-                        FontSize="14"
-                        TextColor="{StaticResource PrimaryDark}">
-                        Here is your daily report.
-                    </Label>
-
-                    <!--  Report Squares for steps,calories,sleep,heart rate  -->
-
-                    <!--  Steps  -->
-                    <Border
-                        Grid.Row="3"
-                        Grid.Column="0"
-                        Padding="5"
-                        BackgroundColor="White"
-                        HeightRequest="150"
-                        Shadow="grey 0 0"
-                        Stroke="{StaticResource BorderColor}"
-                        StrokeShape="RoundRectangle 20"
-                        WidthRequest="170">
-
-                        <Grid
-                            Padding="10"
-                            ColumnDefinitions="45,*"
-                            ColumnSpacing="20"
-                            RowDefinitions="auto,auto"
-                            RowSpacing="10"
-                            VerticalOptions="Center">
-                            <Border
-                                BackgroundColor="{StaticResource Secondary}"
-                                HeightRequest="55"
-                                StrokeShape="Ellipse"
-                                StrokeThickness="0"
-                                WidthRequest="55">
-                                <Image
-                                    Grid.Column="0"
-                                    Aspect="AspectFit"
-                                    HeightRequest="40"
-                                    Source="footprints.png"
-                                    VerticalOptions="Center"
-                                    WidthRequest="40" />
-                            </Border>
-                            <VerticalStackLayout Grid.Column="1" Spacing="0">
-                                <Label
-                                    FontSize="13"
-                                    Text="Steps today"
-                                    TextColor="{StaticResource PrimaryDark}" />
-
-                                <!--  the labels will be replaced with the variables during the backend completion  -->
-                                <Label
-                                    FontAttributes="Bold"
-                                    FontSize="26"
-                                    Text="7,240"
-                                    TextColor="{StaticResource PrimaryDark}" />
-
-                                <Label
-                                    FontSize="12"
-                                    Text="out of 10,000"
-                                    TextColor="{StaticResource PrimaryDark}" />
-                            </VerticalStackLayout>
-                            <Border
-                                Grid.Row="2"
-                                Grid.ColumnSpan="2"
-                                HeightRequest="10"
-                                StrokeShape="RoundRectangle 10">
-                                <ProgressBar
-                                    Progress="0.724"
-                                    ProgressColor="{StaticResource Primary}"
-                                    ScaleY="2" />
-                            </Border>
-                        </Grid>
-                    </Border>
-
-                    <!--  Calories  -->
-                    <Border
-                        Grid.Row="3"
-                        Grid.Column="1"
-                        Padding="5"
-                        BackgroundColor="White"
-                        HeightRequest="150"
-                        Shadow="grey 0 0"
-                        Stroke="{StaticResource BorderColor}"
-                        StrokeShape="RoundRectangle 20"
-                        WidthRequest="170">
-
-                        <Grid
-                            Padding="10"
-                            ColumnDefinitions="45,*"
-                            ColumnSpacing="20"
-                            RowDefinitions="auto,auto"
-                            RowSpacing="10"
-                            VerticalOptions="Center">
-                            <Border
-                                BackgroundColor="LightYellow"
-                                HeightRequest="55"
-                                StrokeShape="Ellipse"
-                                StrokeThickness="0"
-                                WidthRequest="55">
-                                <Image
-                                    Grid.Column="0"
-                                    Aspect="AspectFit"
-                                    HeightRequest="40"
-                                    Source="flameorange.png"
-                                    VerticalOptions="Center"
-                                    WidthRequest="40" />
-                            </Border>
-                            <VerticalStackLayout Grid.Column="1" Spacing="0">
-                                <Label
-                                    FontSize="13"
-                                    Text="Calories"
-                                    TextColor="{StaticResource PrimaryDark}" />
-
-                                <!--  the labels will be replaced with the variables during the backend completion  -->
-                                <Label
-                                    FontAttributes="Bold"
-                                    FontSize="26"
-                                    Text="1,000"
-                                    TextColor="{StaticResource PrimaryDark}" />
-
-                                <Label
-                                    FontSize="12"
-                                    Text="est. burned"
-                                    TextColor="{StaticResource PrimaryDark}" />
-                            </VerticalStackLayout>
-                            <Border
-                                Grid.Row="2"
-                                Grid.ColumnSpan="2"
-                                HeightRequest="10"
-                                StrokeShape="RoundRectangle 10">
-                                <ProgressBar
-                                    Progress="0.5"
-                                    ProgressColor="{StaticResource Tertiary}"
-                                    ScaleY="2" />
-
-                            </Border>
-                        </Grid>
-                    </Border>
-                    <!--  Sleep  -->
-                    <Border
-                        Grid.Row="4"
-                        Grid.Column="0"
-                        Padding="5"
-                        BackgroundColor="White"
-                        HeightRequest="150"
-                        Shadow="grey 0 0"
-                        Stroke="{StaticResource BorderColor}"
-                        StrokeShape="RoundRectangle 20"
-                        WidthRequest="170">
-
-                        <Grid
-                            Padding="10"
-                            ColumnDefinitions="45,*"
-                            ColumnSpacing="20"
-                            RowDefinitions="auto,auto"
-                            RowSpacing="10"
-                            VerticalOptions="Center">
-                            <Border
-                                BackgroundColor="black"
-                                HeightRequest="55"
-                                StrokeShape="Ellipse"
-                                StrokeThickness="0"
-                                WidthRequest="55">
-                                <Image
-                                    Grid.Column="0"
-                                    Aspect="AspectFit"
-                                    HeightRequest="40"
-                                    Source="moon.png"
-                                    VerticalOptions="Center"
-                                    WidthRequest="40" />
-                            </Border>
-                            <VerticalStackLayout Grid.Column="1" Spacing="0">
-                                <!--  Sleep  -->
-                                <Label
-                                    FontSize="13"
-                                    Text="Sleep"
-                                    TextColor="{StaticResource PrimaryDark}" />
-
-                                <!--  the labels will be replaced with the variables during the backend completion  -->
-                                <Label
-                                    FontAttributes="Bold"
-                                    FontSize="26"
-                                    Text="7hrs"
-                                    TextColor="{StaticResource PrimaryDark}" />
-
-                                <Label
-                                    FontAttributes="Bold"
-                                    FontSize="12"
-                                    Text="45 mins"
-                                    TextColor="{StaticResource PrimaryDark}" />
-                            </VerticalStackLayout>
-                            <Border
-                                Grid.Row="2"
-                                Grid.ColumnSpan="2"
-                                HeightRequest="10"
-                                StrokeShape="RoundRectangle 10">
-                                <ProgressBar
-                                    Progress="0.93125"
-                                    ProgressColor="#7950F2"
-                                    ScaleY="2" />
-
-                            </Border>
-                        </Grid>
-                    </Border>
-                    <!--  Heart Rate  -->
-                    <Border
-                        Grid.Row="4"
-                        Grid.Column="1"
-                        Padding="5"
-                        BackgroundColor="White"
-                        HeightRequest="150"
-                        Shadow="grey 0 0"
-                        Stroke="{StaticResource BorderColor}"
-                        StrokeShape="RoundRectangle 20"
-                        WidthRequest="170">
-
-                        <Grid
-                            Padding="10"
-                            ColumnDefinitions="45,*"
-                            ColumnSpacing="20"
-                            RowDefinitions="auto,auto"
-                            RowSpacing="10"
-                            VerticalOptions="Center">
-                            <Border
-                                BackgroundColor="Wheat"
-                                HeightRequest="55"
-                                StrokeShape="Ellipse"
-                                StrokeThickness="0"
-                                WidthRequest="55">
-                                <Image
-                                    Grid.Column="0"
-                                    Aspect="AspectFit"
-                                    HeightRequest="40"
-                                    Source="heart.png"
-                                    VerticalOptions="Center"
-                                    WidthRequest="40" />
-                            </Border>
-                            <VerticalStackLayout Grid.Column="1" Spacing="0">
-                                <Label
-                                    FontSize="13"
-                                    Text="Heart Rate"
-                                    TextColor="{StaticResource PrimaryDark}" />
-
-                                <!--  the labels will be replaced with the variables during the backend completion  -->
-                                <Label
-                                    FontAttributes="Bold"
-                                    FontSize="26"
-                                    Text="65"
-                                    TextColor="{StaticResource PrimaryDark}" />
-
-                                <Label
-                                    FontAttributes="Bold"
-                                    FontSize="12"
-                                    Text="BPM"
-                                    TextColor="{StaticResource PrimaryDark}" />
-
-                            </VerticalStackLayout>
-
-                            <Label
-                                Grid.Row="1"
-                                Grid.ColumnSpan="2"
-                                FontSize="11"
-                                Text="Avg. Heart Rate is 60 - 100"
-                                TextColor="{StaticResource PrimaryDark}" />
-                        </Grid>
-                    </Border>
-                </Grid>
-                <Border />
-                <!--  Quick Actions  -->
+                <!--  Steps  -->
                 <Border
-                    Margin="0,12,0,20"
-                    Padding="20"
-                    BackgroundColor="#F0F9F8"
-                    StrokeShape="RoundRectangle 24"
-                    StrokeThickness="0">
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    Padding="10"
+                    HorizontalOptions="Fill"
+                    MinimumHeightRequest="130"
+                    Style="{StaticResource Card}">
 
-                    <VerticalStackLayout Spacing="20">
+                    <Grid
+                        ColumnDefinitions="Auto,*"
+                        ColumnSpacing="8"
+                        RowDefinitions="Auto,Auto"
+                        RowSpacing="10"
+                        VerticalOptions="Center">
+                        <Grid
+                            Grid.Column="0"
+                            HeightRequest="44"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center"
+                            WidthRequest="44">
+                            <BoxView BackgroundColor="{StaticResource Secondary}" CornerRadius="22" />
+                            <Image
+                                Aspect="AspectFit"
+                                HeightRequest="30"
+                                HorizontalOptions="Center"
+                                Source="footprints.png"
+                                VerticalOptions="Center"
+                                WidthRequest="30" />
+                        </Grid>
 
-                        <!--  heading  -->
-                        <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
-
+                        <VerticalStackLayout
+                            Grid.Column="1"
+                            Spacing="0"
+                            VerticalOptions="Center">
                             <Label
-                                FontAttributes="Bold"
-                                FontSize="24"
-                                Text="Quick Actions"
-                                TextColor="#064F52"
-                                VerticalOptions="Center" />
+                                FontSize="13"
+                                Style="{StaticResource Description}"
+                                Text="Steps today" />
+                            <!--  the labels will be replaced with the variables during the backend completion  -->
+                            <Label
+                                FontSize="26"
+                                Style="{StaticResource SectionTitle}"
+                                Text="7,240" />
+                            <Label
+                                FontSize="12"
+                                Style="{StaticResource Description}"
+                                Text="out of 10,000" />
+                        </VerticalStackLayout>
 
-                        </Grid>
-
-                        <!--  Action block  -->
-                        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="12">
-
-                            <!--  activity  -->
-                            <Border
-                                Grid.Column="0"
-                                Padding="10"
-                                BackgroundColor="#DDF7EE"
-                                StrokeShape="RoundRectangle 20"
-                                StrokeThickness="0">
-
-
-                                <VerticalStackLayout
-                                    HorizontalOptions="Center"
-                                    Spacing="14"
-                                    VerticalOptions="Center">
-
-                                    <Border
-                                        BackgroundColor="#83E5BB"
-                                        HeightRequest="90"
-                                        HorizontalOptions="Center"
-                                        StrokeShape="RoundRectangle 45"
-                                        StrokeThickness="0"
-                                        WidthRequest="90">
-
-                                        <Image
-                                            Aspect="AspectFit"
-                                            HeightRequest="48"
-                                            HorizontalOptions="Center"
-                                            Source="workout.png"
-                                            VerticalOptions="Center"
-                                            WidthRequest="48" />
-
-                                    </Border>
-
-                                    <Label
-                                        FontAttributes="Bold"
-                                        FontSize="16"
-                                        HorizontalTextAlignment="Center"
-                                        Text="Activity"
-                                        TextColor="#075B50" />
-
-                                    <Button
-                                        BackgroundColor="Transparent"
-                                        Clicked="OnActivityClicked"
-                                        FontSize="28"
-                                        Text="›"
-                                        TextColor="#087F70" />
-
-                                </VerticalStackLayout>
-                            </Border>
-
-                            <!--  Measurement  -->
-                            <Border
-                                Grid.Column="1"
-                                Padding="10"
-                                BackgroundColor="#D5ffff"
-                                StrokeShape="RoundRectangle 20"
-                                StrokeThickness="0">
-
-                                <VerticalStackLayout
-                                    HorizontalOptions="Center"
-                                    Spacing="14"
-                                    VerticalOptions="Center">
-
-                                    <Border
-                                        BackgroundColor="LightBlue"
-                                        HeightRequest="90"
-                                        HorizontalOptions="Center"
-                                        StrokeShape="RoundRectangle 45"
-                                        StrokeThickness="0"
-                                        WidthRequest="90">
-
-                                        <Image
-                                            Aspect="AspectFit"
-                                            HeightRequest="48"
-                                            HorizontalOptions="Center"
-                                            Source="length.png"
-                                            VerticalOptions="Center"
-                                            WidthRequest="48" />
-
-                                    </Border>
-
-                                    <Label
-                                        FontAttributes="Bold"
-                                        FontSize="14"
-                                        HorizontalTextAlignment="Center"
-                                        Text="Measurement"
-                                        TextColor="DarkBlue" />
-
-                                    <Button
-                                        BackgroundColor="Transparent"
-                                        Clicked="OnMeasurementClicked"
-                                        FontSize="28"
-                                        Text="›"
-                                        TextColor="DarkBlue" />
-
-                                </VerticalStackLayout>
-                            </Border>
-
-                            <!--  Sleep  -->
-                            <Border
-                                Grid.Column="2"
-                                Padding="10"
-                                BackgroundColor="#E8DDFB"
-                                StrokeShape="RoundRectangle 20"
-                                StrokeThickness="0">
-
-                                <VerticalStackLayout
-                                    HorizontalOptions="Center"
-                                    Spacing="14"
-                                    VerticalOptions="Center">
-
-                                    <Border
-                                        BackgroundColor="#BFA5F0"
-                                        HeightRequest="90"
-                                        HorizontalOptions="Center"
-                                        StrokeShape="RoundRectangle 45"
-                                        StrokeThickness="0"
-                                        WidthRequest="90">
-
-                                        <Image
-                                            Aspect="AspectFit"
-                                            HeightRequest="48"
-                                            HorizontalOptions="Center"
-                                            Source="moon.png"
-                                            VerticalOptions="Center"
-                                            WidthRequest="48" />
-
-                                    </Border>
-
-                                    <Label
-                                        FontAttributes="Bold"
-                                        FontSize="16"
-                                        HorizontalTextAlignment="Center"
-                                        Text="Sleep"
-                                        TextColor="MediumPurple" />
-
-                                    <Button
-                                        BackgroundColor="Transparent"
-                                        Clicked="OnSleepClicked"
-                                        FontSize="28"
-                                        Text="›"
-                                        TextColor="#9165E8" />
-
-                                </VerticalStackLayout>
-                            </Border>
-
-                        </Grid>
-                    </VerticalStackLayout>
+                        <ProgressBar
+                            Grid.Row="1"
+                            Grid.ColumnSpan="2"
+                            HeightRequest="8"
+                            Progress="0.724"
+                            ProgressColor="{StaticResource Primary}" />
+                    </Grid>
                 </Border>
 
-                <Border />
-                <!--  Recent Activity  -->
-                <VerticalStackLayout Margin="0,12,0,20" Spacing="16">
+                <!--  Calories  -->
+                <Border
+                    Grid.Row="0"
+                    Grid.Column="1"
+                    Padding="10"
+                    HorizontalOptions="Fill"
+                    MinimumHeightRequest="130"
+                    Style="{StaticResource Card}">
 
-                    <!--  heading  -->
-                    <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+                    <Grid
+                        ColumnDefinitions="Auto,*"
+                        ColumnSpacing="8"
+                        RowDefinitions="Auto,Auto"
+                        RowSpacing="10"
+                        VerticalOptions="Center">
+                        <Grid
+                            Grid.Column="0"
+                            HeightRequest="44"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center"
+                            WidthRequest="44">
+                            <BoxView BackgroundColor="{StaticResource CaloriesBackground}" CornerRadius="22" />
+                            <Image
+                                Aspect="AspectFit"
+                                HeightRequest="30"
+                                HorizontalOptions="Center"
+                                Source="flameorange.png"
+                                VerticalOptions="Center"
+                                WidthRequest="30" />
+                        </Grid>
+
+                        <VerticalStackLayout
+                            Grid.Column="1"
+                            Spacing="0"
+                            VerticalOptions="Center">
+                            <Label
+                                FontSize="13"
+                                Style="{StaticResource Description}"
+                                Text="Calories" />
+                            <!--  the labels will be replaced with the variables during the backend completion  -->
+                            <Label
+                                FontSize="26"
+                                Style="{StaticResource SectionTitle}"
+                                Text="1,000" />
+                            <Label
+                                FontSize="12"
+                                Style="{StaticResource Description}"
+                                Text="est. burned" />
+                        </VerticalStackLayout>
+
+                        <ProgressBar
+                            Grid.Row="1"
+                            Grid.ColumnSpan="2"
+                            HeightRequest="8"
+                            Progress="0.5"
+                            ProgressColor="{StaticResource CaloriesText}" />
+                    </Grid>
+                </Border>
+
+                <!--  Sleep  -->
+                <Border
+                    Grid.Row="1"
+                    Grid.Column="0"
+                    Padding="10"
+                    HorizontalOptions="Fill"
+                    MinimumHeightRequest="130"
+                    Style="{StaticResource Card}">
+
+                    <Grid
+                        ColumnDefinitions="Auto,*"
+                        ColumnSpacing="8"
+                        RowDefinitions="Auto,Auto"
+                        RowSpacing="10"
+                        VerticalOptions="Center">
+                        <Grid
+                            Grid.Column="0"
+                            HeightRequest="44"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center"
+                            WidthRequest="44">
+                            <BoxView BackgroundColor="{StaticResource SleepBackground}" CornerRadius="22" />
+                            <Image
+                                Aspect="AspectFit"
+                                HeightRequest="30"
+                                HorizontalOptions="Center"
+                                Source="moon.png"
+                                VerticalOptions="Center"
+                                WidthRequest="30" />
+                        </Grid>
+
+                        <VerticalStackLayout
+                            Grid.Column="1"
+                            Spacing="0"
+                            VerticalOptions="Center">
+                            <!--  Sleep  -->
+                            <Label
+                                FontSize="13"
+                                Style="{StaticResource Description}"
+                                Text="Sleep" />
+                            <!--  the labels will be replaced with the variables during the backend completion  -->
+                            <Label
+                                FontSize="26"
+                                Style="{StaticResource SectionTitle}"
+                                Text="7hrs" />
+                            <Label
+                                FontSize="12"
+                                Style="{StaticResource Description}"
+                                Text="45 mins" />
+                        </VerticalStackLayout>
+
+                        <ProgressBar
+                            Grid.Row="1"
+                            Grid.ColumnSpan="2"
+                            HeightRequest="8"
+                            Progress="0.96875"
+                            ProgressColor="{StaticResource SleepText}" />
+                    </Grid>
+                </Border>
+
+                <!--  Heart Rate  -->
+                <Border
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    Padding="10"
+                    HorizontalOptions="Fill"
+                    MinimumHeightRequest="130"
+                    Style="{StaticResource Card}">
+
+                    <Grid
+                        ColumnDefinitions="Auto,*"
+                        ColumnSpacing="8"
+                        RowDefinitions="Auto,Auto"
+                        RowSpacing="10"
+                        VerticalOptions="Center">
+                        <Grid
+                            Grid.Column="0"
+                            HeightRequest="44"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center"
+                            WidthRequest="44">
+                            <BoxView BackgroundColor="{StaticResource HeartRateBackground}" CornerRadius="22" />
+                            <Image
+                                Aspect="AspectFit"
+                                HeightRequest="30"
+                                HorizontalOptions="Center"
+                                Source="heart.png"
+                                VerticalOptions="Center"
+                                WidthRequest="30" />
+                        </Grid>
+
+                        <VerticalStackLayout
+                            Grid.Column="1"
+                            Spacing="0"
+                            VerticalOptions="Center">
+                            <Label
+                                FontSize="13"
+                                Style="{StaticResource Description}"
+                                Text="Heart Rate" />
+                            <!--  the labels will be replaced with the variables during the backend completion  -->
+                            <Label
+                                FontSize="26"
+                                Style="{StaticResource SectionTitle}"
+                                Text="65" />
+                            <Label
+                                FontSize="12"
+                                Style="{StaticResource Description}"
+                                Text="BPM" />
+                        </VerticalStackLayout>
 
                         <Label
-                            FontAttributes="Bold"
-                            FontSize="22"
-                            Text="Recent Activity"
-                            TextColor="#075456"
-                            VerticalOptions="Center" />
-
-                        <Button
-                            Grid.Column="1"
-                            BackgroundColor="Transparent"
-                            Clicked="OnActivityClicked"
-                            FontSize="14"
-                            Text="Activity log  ›"
-                            TextColor="#159F9A"
-                            VerticalOptions="Center" />
-
+                            Grid.Row="1"
+                            Grid.ColumnSpan="2"
+                            FontSize="11"
+                            Style="{StaticResource Description}"
+                            Text="Latest reading" />
                     </Grid>
+                </Border>
+            </Grid>
 
-                    <!--  Each activity will be in a list and added  -->
-                    <Border
-                        Padding="0"
-                        BackgroundColor="White"
-                        Stroke="#DDEFEF"
-                        StrokeShape="RoundRectangle 18"
-                        StrokeThickness="1.5">
+            <!--  Quick Actions  -->
 
-                        <Grid ColumnDefinitions="6,*">
+            <Label Style="{StaticResource SectionTitle}" Text="Quick Actions" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
 
+                <!--  Measurement  -->
+                <Border
+                    Grid.Column="0"
+                    Padding="10"
+                    BackgroundColor="{StaticResource MeasurementBackground}"
+                    MinimumHeightRequest="60"
+                    StrokeShape="RoundRectangle 12"
+                    StrokeThickness="0">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnMeasurementClicked" />
+                    </Border.GestureRecognizers>
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                        <Image
+                            Aspect="AspectFit"
+                            HeightRequest="28"
+                            Source="length.png"
+                            VerticalOptions="Center"
+                            WidthRequest="28" />
+                        <Label
+                            Grid.Column="1"
+                            FontAttributes="Bold"
+                            FontSize="13"
+                            Text="Log Measurement"
+                            TextColor="{StaticResource MeasurementText}"
+                            VerticalOptions="Center" />
+                        <Label
+                            Grid.Column="2"
+                            FontSize="22"
+                            Text="›"
+                            TextColor="{StaticResource MeasurementText}"
+                            VerticalOptions="Center" />
+                    </Grid>
+                </Border>
 
-                            <Border
-                                Grid.Column="0"
-                                BackgroundColor="{StaticResource Tertiary}"
-                                StrokeShape="RoundRectangle 3"
-                                StrokeThickness="0" />
+                <!--  Sleep  -->
+                <Border
+                    Grid.Column="1"
+                    Padding="10"
+                    BackgroundColor="{StaticResource SleepBackground}"
+                    MinimumHeightRequest="60"
+                    StrokeShape="RoundRectangle 12"
+                    StrokeThickness="0">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSleepClicked" />
+                    </Border.GestureRecognizers>
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                        <Image
+                            Aspect="AspectFit"
+                            HeightRequest="28"
+                            Source="moon.png"
+                            VerticalOptions="Center"
+                            WidthRequest="28" />
+                        <Label
+                            Grid.Column="1"
+                            FontAttributes="Bold"
+                            FontSize="13"
+                            Text="Log Sleep"
+                            TextColor="{StaticResource SleepText}"
+                            VerticalOptions="Center" />
+                        <Label
+                            Grid.Column="2"
+                            FontSize="22"
+                            Text="›"
+                            TextColor="{StaticResource SleepText}"
+                            VerticalOptions="Center" />
+                    </Grid>
+                </Border>
+            </Grid>
 
-                            <!--  details  -->
-                            <Grid
-                                Grid.Column="1"
-                                Padding="14"
-                                ColumnDefinitions="68,*,Auto"
-                                ColumnSpacing="14"
-                                VerticalOptions="Center">
+            <!--  Recent Activity  -->
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                <!--  heading  -->
+                <Label
+                    Style="{StaticResource SectionTitle}"
+                    Text="Recent Activity"
+                    VerticalOptions="Center" />
+                <Button
+                    Grid.Column="1"
+                    Background="Transparent"
+                    Clicked="OnActivityClicked"
+                    Style="{StaticResource SecondaryButton}"
+                    Text="Activity log  ›" />
+            </Grid>
 
-                                <Border
-                                    Grid.Column="0"
-                                    BackgroundColor="#D2F0E9"
-                                    HeightRequest="64"
-                                    StrokeShape="RoundRectangle 32"
-                                    StrokeThickness="0"
-                                    VerticalOptions="Center"
-                                    WidthRequest="64">
-
-                                    <Image
-                                        HeightRequest="50"
-                                        Source="walk.png"
-                                        WidthRequest="40" />
-
-                                </Border>
-
-                                <!--  Activity information  -->
-                                <VerticalStackLayout
-                                    Grid.Column="1"
-                                    Spacing="6"
-                                    VerticalOptions="Center">
-
-                                    <Label
-                                        FontAttributes="Bold"
-                                        FontSize="17"
-                                        Text="Morning walk"
-                                        TextColor="#075456" />
-
-                                    <Label
-                                        FontSize="14"
-                                        Text="Walk | 30 minutes | 350 kcal"
-                                        TextColor="#68858B" />
-
-                                </VerticalStackLayout>
-
-                                <!--  View details date  -->
-                                <Label
-                                    Grid.Column="2"
-                                    FontAttributes="Bold"
-                                    FontSize="10"
-                                    HorizontalOptions="Center"
-                                    Text="19/10/2026"
-                                    TextColor="#68858B"
-                                    VerticalOptions="Center" />
-
-                            </Grid>
+            <!--  Each activity will be in a list and added  -->
+            <Border Padding="0" Style="{StaticResource Card}">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnActivityClicked" />
+                </Border.GestureRecognizers>
+                <Grid ColumnDefinitions="5,*">
+                    <BoxView BackgroundColor="{StaticResource Tertiary}" />
+                    <!--  details  -->
+                    <Grid
+                        Grid.Column="1"
+                        Padding="10"
+                        ColumnDefinitions="Auto,*,Auto"
+                        ColumnSpacing="10">
+                        <Grid
+                            HeightRequest="48"
+                            VerticalOptions="Center"
+                            WidthRequest="48">
+                            <BoxView BackgroundColor="{StaticResource LightTeal}" CornerRadius="24" />
+                            <Image
+                                Aspect="AspectFit"
+                                HeightRequest="32"
+                                HorizontalOptions="Center"
+                                Source="walk.png"
+                                VerticalOptions="Center"
+                                WidthRequest="32" />
                         </Grid>
-                    </Border>
-                    <Border
-                        Padding="0"
-                        BackgroundColor="White"
-                        Stroke="#DDEFEF"
-                        StrokeShape="RoundRectangle 18"
-                        StrokeThickness="1.5">
+                        <!--  Activity information  -->
+                        <VerticalStackLayout
+                            Grid.Column="1"
+                            Spacing="3"
+                            VerticalOptions="Center">
+                            <Label
+                                FontSize="16"
+                                Style="{StaticResource SectionTitle}"
+                                Text="Morning walk" />
+                            <Label
+                                FontSize="12"
+                                Style="{StaticResource Description}"
+                                Text="Walk | 30 minutes | 350 kcal" />
+                            <!--  View details date  -->
+                            <Label
+                                FontSize="11"
+                                Style="{StaticResource Description}"
+                                Text="19/10/2026" />
+                        </VerticalStackLayout>
+                        <Label
+                            Grid.Column="2"
+                            FontSize="24"
+                            Style="{StaticResource SectionTitle}"
+                            Text="›"
+                            VerticalOptions="Center" />
+                    </Grid>
+                </Grid>
+            </Border>
 
-                        <Grid ColumnDefinitions="6,*">
-
-
-                            <Border
-                                Grid.Column="0"
-                                BackgroundColor="{StaticResource Primary}"
-                                StrokeShape="RoundRectangle 3"
-                                StrokeThickness="0" />
-
-                            <!--  details  -->
-                            <Grid
-                                Grid.Column="1"
-                                Padding="14"
-                                ColumnDefinitions="68,*,Auto"
-                                ColumnSpacing="14"
-                                VerticalOptions="Center">
-
-                                <Border
-                                    Grid.Column="0"
-                                    BackgroundColor="#D2F0E9"
-                                    HeightRequest="64"
-                                    StrokeShape="RoundRectangle 32"
-                                    StrokeThickness="0"
-                                    VerticalOptions="Center"
-                                    WidthRequest="64">
-
-                                    <Image
-                                        HeightRequest="50"
-                                        Source="bjj.png"
-                                        WidthRequest="40" />
-
-                                </Border>
-
-                                <!--  Activity information  -->
-                                <VerticalStackLayout
-                                    Grid.Column="1"
-                                    Spacing="6"
-                                    VerticalOptions="Center">
-
-                                    <Label
-                                        FontAttributes="Bold"
-                                        FontSize="17"
-                                        Text="BJJ Training"
-                                        TextColor="#075456" />
-
-                                    <Label
-                                        FontSize="14"
-                                        Text="BJJ | 1 hr 30 minutes | 800 kcal"
-                                        TextColor="#68858B" />
-
-                                </VerticalStackLayout>
-
-                                <!--  View details date  -->
-                                <Label
-                                    Grid.Column="2"
-                                    FontAttributes="Bold"
-                                    FontSize="10"
-                                    HorizontalOptions="Center"
-                                    Text="18/10/2026"
-                                    TextColor="#68858B"
-                                    VerticalOptions="Center" />
-
-                            </Grid>
+            <Border Padding="0" Style="{StaticResource Card}">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnActivityClicked" />
+                </Border.GestureRecognizers>
+                <Grid ColumnDefinitions="5,*">
+                    <BoxView BackgroundColor="{StaticResource Primary}" />
+                    <!--  details  -->
+                    <Grid
+                        Grid.Column="1"
+                        Padding="10"
+                        ColumnDefinitions="Auto,*,Auto"
+                        ColumnSpacing="10">
+                        <Grid
+                            HeightRequest="48"
+                            VerticalOptions="Center"
+                            WidthRequest="48">
+                            <BoxView BackgroundColor="{StaticResource LightTeal}" CornerRadius="24" />
+                            <Image
+                                Aspect="AspectFit"
+                                HeightRequest="32"
+                                HorizontalOptions="Center"
+                                Source="bjj.png"
+                                VerticalOptions="Center"
+                                WidthRequest="32" />
                         </Grid>
-                    </Border>
-
-
-                </VerticalStackLayout>
-            </VerticalStackLayout>
-        </ScrollView>
-
-
-    </Grid>
+                        <!--  Activity information  -->
+                        <VerticalStackLayout
+                            Grid.Column="1"
+                            Spacing="3"
+                            VerticalOptions="Center">
+                            <Label
+                                FontSize="16"
+                                Style="{StaticResource SectionTitle}"
+                                Text="BJJ Training" />
+                            <Label
+                                FontSize="12"
+                                Style="{StaticResource Description}"
+                                Text="BJJ | 1 hr 30 minutes | 800 kcal" />
+                            <!--  View details date  -->
+                            <Label
+                                FontSize="11"
+                                Style="{StaticResource Description}"
+                                Text="18/10/2026" />
+                        </VerticalStackLayout>
+                        <Label
+                            Grid.Column="2"
+                            FontSize="24"
+                            Style="{StaticResource SectionTitle}"
+                            Text="›"
+                            VerticalOptions="Center" />
+                    </Grid>
+                </Grid>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

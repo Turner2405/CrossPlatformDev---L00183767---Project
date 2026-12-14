@@ -20,12 +20,9 @@
 
         private async void OnActivityClicked(object sender, EventArgs e)
         {
-            await Shell.Current.GoToAsync("ActivitesPage");
+            await Shell.Current.GoToAsync("//ActivitesPage");
         }
 
-        private void Label_Focused(object sender, FocusEventArgs e)
-        {
-
-        }
+        
     }
 }

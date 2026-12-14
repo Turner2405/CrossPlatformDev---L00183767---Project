@@ -15,4 +15,8 @@ public partial class SettingsPage : ContentPage
     {
         await Shell.Current.GoToAsync("HelpPage");
     }
+    private async void OnAboutClicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(AboutPage));
+    }
 }

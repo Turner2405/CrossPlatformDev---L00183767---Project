@@ -6,4 +6,8 @@ public partial class ActivitesPage : ContentPage
 	{
 		InitializeComponent();
 	}
+    private async void OnProfileClicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync("ProfilePage");
+    }
 }

@@ -33,12 +33,6 @@
                 nameof(ActivitesPage),
                 typeof(ActivitesPage));
             Routing.RegisterRoute(
-                nameof(LoginPage),
-                typeof(LoginPage));
-            Routing.RegisterRoute(
-                nameof(RegisterPage),
-                typeof(RegisterPage));
-            Routing.RegisterRoute(
                 nameof(HelpPage),
                 typeof(HelpPage));
         }
@@ -73,14 +67,6 @@
             await GoToAsync(nameof(LogMeasurementPage));
         }
 
-        private async void OnLoginClicked(object sender, EventArgs e)
-        {
-            await GoToAsync(nameof(LoginPage));
-        }
 
-        private async void OnRegisterClicked(object sender, EventArgs e)
-        {
-            await GoToAsync(nameof(RegisterPage));
-        }
     }
 }

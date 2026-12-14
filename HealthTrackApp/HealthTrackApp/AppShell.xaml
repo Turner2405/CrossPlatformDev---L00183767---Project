@@ -58,10 +58,10 @@
             Icon="goals.png"
             Route="GoalsPages" />
         <ShellContent
-            Title="Settings"
-            ContentTemplate="{DataTemplate local:SettingsPage}"
-            Icon="settings.png"
-            Route="SettingsPage" />
+            Title="Activities"
+            ContentTemplate="{DataTemplate local:ActivitesPage}"
+            Icon="activity.png"
+            Route="ActivitesPage" />
     </TabBar>
 
 </Shell>

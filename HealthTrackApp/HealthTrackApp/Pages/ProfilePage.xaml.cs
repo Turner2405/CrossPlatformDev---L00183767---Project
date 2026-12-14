@@ -14,6 +14,14 @@ public partial class ProfilePage : ContentPage
 
     private async void OnEditProfileButtonClicked(object sender, EventArgs e)
     {
-        await Shell.Current.GoToAsync("EditProfile");
+        await Shell.Current.GoToAsync(nameof(EditProfilePage));
+    }
+    private async void OnSettingsClicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(SettingsPage));
+    }
+    private async void OnHelpClicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(HelpPage));
     }
 }

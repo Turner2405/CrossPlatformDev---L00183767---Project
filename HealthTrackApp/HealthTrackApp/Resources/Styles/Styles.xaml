@@ -71,7 +71,13 @@
         <Setter Property="BackgroundColor" Value="{StaticResource Secondary}" />
         <Setter Property="TextColor" Value="{StaticResource SecondaryDarkText}" />
     </Style>
-
+    <Style
+        x:Key="ActivityButton"
+        BasedOn="{StaticResource PrimaryButton}"
+        TargetType="Button">
+        <Setter Property="BackgroundColor" Value="{StaticResource ActivityBackground}" />
+        <Setter Property="TextColor" Value="{StaticResource ActivityText}" />
+    </Style>
     <Style
         x:Key="DeleteButton"
         BasedOn="{StaticResource PrimaryButton}"

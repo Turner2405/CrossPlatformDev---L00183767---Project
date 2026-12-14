@@ -261,6 +261,7 @@
             </Grid>
 
             <!--  Quick Actions  -->
+
             <Label Style="{StaticResource SectionTitle}" Text="Quick Actions" />
             <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
 
@@ -335,6 +336,7 @@
 
             <!--  Recent Activity  -->
             <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                <!--  heading  -->
                 <Label
                     Style="{StaticResource SectionTitle}"
                     Text="Recent Activity"

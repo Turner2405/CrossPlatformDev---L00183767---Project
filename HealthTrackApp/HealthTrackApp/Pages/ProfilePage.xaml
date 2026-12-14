@@ -14,8 +14,13 @@
         <ToolbarItem
             Clicked="OnHelpClicked"
             Order="Secondary"
-            Priority="2"
+            Priority="1"
             Text="Help &amp; FAQ" />
+        <ToolbarItem
+            Clicked="OnAboutClicked"
+            Order="Secondary"
+            Priority="2"
+            Text="About" />
     </ContentPage.ToolbarItems>
 
     <Shell.TitleView>

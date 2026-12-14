@@ -35,6 +35,9 @@
             Routing.RegisterRoute(
                 nameof(HelpPage),
                 typeof(HelpPage));
+            Routing.RegisterRoute(
+                nameof(AboutPage),
+                typeof(AboutPage));
         }
 
         private async void OnProfileClicked(object sender, EventArgs e)

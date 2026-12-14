@@ -24,4 +24,8 @@ public partial class ProfilePage : ContentPage
     {
         await Shell.Current.GoToAsync(nameof(HelpPage));
     }
+    private async void OnAboutClicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(AboutPage));
+    }
 }

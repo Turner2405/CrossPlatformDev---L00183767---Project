@@ -1,12 +1,18 @@
 namespace HealthTrackApp.Pages;
-
+using HealthTrackApp.ViewModels;
 public partial class ProfilePage : ContentPage
 {
+    private readonly ProfileViewModel viewModel = new();
     public ProfilePage()
     {
         InitializeComponent();
+        BindingContext = viewModel;
     }
-
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+        await viewModel.LoadProfileAsync();
+    }
     private async void OnBackClicked(object sender, EventArgs e)
     {
         await Shell.Current.GoToAsync("..");

@@ -61,7 +61,7 @@
                 FontAttributes="Bold"
                 FontSize="30"
                 HorizontalOptions="Center"
-                Text="Ryan" />
+                Text="{Binding User.FirstName}" />
         </Grid>
         <Grid ColumnDefinitions="*,Auto">
             <Label
@@ -95,7 +95,7 @@
                             Grid.Column="1"
                             FontAttributes="Bold"
                             FontSize="15"
-                            Text="Ryan Turner"
+                            Text="{Binding User.FullName}"
                             TextColor="{StaticResource SecondaryDarkText}" />
                     </VerticalStackLayout>
 
@@ -118,7 +118,7 @@
                             Grid.Column="1"
                             FontAttributes="Bold"
                             FontSize="15"
-                            Text="ryan@example.com"
+                            Text="{Binding User.Email}"
                             TextColor="{StaticResource SecondaryDarkText}" />
                     </VerticalStackLayout>
 

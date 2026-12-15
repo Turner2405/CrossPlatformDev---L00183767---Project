@@ -8,7 +8,7 @@ namespace HealthTrackApp.Models
         public int UserId { get; set; }
         public int ActivityTypeId { get; set; }
 
-        public double DurationMinutes { get; set; }
+        public int DurationMinutes { get; set; }
 
         public double CaloriesBurned { get; set; }
 

@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Text;
 using SQLite;
-using Xamarin.Google.Crypto.Tink.Signature;
 namespace HealthTrackApp.Models
 {
     public class Goal

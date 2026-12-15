@@ -6,9 +6,13 @@ namespace HealthTrackApp.Models
 {
    public class Unit
     {
-        [PrimaryKey, AutoIncrement]
+        [PrimaryKey]
         public int Id { get; set; }
+
+        [Unique, NotNull]
         public string Name { get; set; }
-        public string Symbol { get; set; }
+
+        [Unique, NotNull]
+        public string Symbol { get; set; } = string.Empty;
     }
 }

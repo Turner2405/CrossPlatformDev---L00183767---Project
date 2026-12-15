@@ -7,7 +7,7 @@ namespace HealthTrackApp.Models
 {
     public class ActivityType
     {
-        [PrimaryKey, AutoIncrement]
+        [PrimaryKey]
         public int Id { get; set; }
         public string Name { get; set; } = string.Empty;
         public ActivityCategory Category { get; set; }

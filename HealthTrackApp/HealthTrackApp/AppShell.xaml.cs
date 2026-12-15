@@ -21,9 +21,6 @@
                 nameof(SettingsPage),
                 typeof(SettingsPage));
             Routing.RegisterRoute(
-                nameof(EditProfilePage),
-                typeof(EditProfilePage));
-            Routing.RegisterRoute(
                 nameof(LogMeasurementPage),
                 typeof(LogMeasurementPage));
             Routing.RegisterRoute(
@@ -43,11 +40,6 @@
         private async void OnProfileClicked(object sender, EventArgs e)
         {
             await GoToAsync(nameof(ProfilePage));
-        }
-
-        private async void OnEditProfileClicked(object sender, EventArgs e)
-        {
-            await GoToAsync(nameof(EditProfilePage));
         }
 
         private async void OnStatsClicked(object sender, EventArgs e)

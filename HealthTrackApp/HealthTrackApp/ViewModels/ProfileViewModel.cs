@@ -30,5 +30,21 @@ namespace HealthTrackApp.ViewModels
             System.Diagnostics.Debug.WriteLine(
                 $"User loaded: {User.FullName}, {User.Email}");
         }
+
+        public async Task SaveProfileAsync(
+        string firstName, string lastName, string email)
+        {
+            var profile = new UserProfile
+            {
+                Id = User.Id,
+                FirstName = firstName,
+                LastName = lastName,
+                Email = email
+            };
+
+            await Database.SaveProfileAsync(profile);
+
+            User = profile;
+        }
     }
 }

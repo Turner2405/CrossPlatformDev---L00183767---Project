@@ -1,5 +1,7 @@
 namespace HealthTrackApp.Pages;
 using HealthTrackApp.ViewModels;
+using CommunityToolkit.Maui.Extensions;
+using HealthTrackApp.Popups;
 public partial class ProfilePage : ContentPage
 {
     private readonly ProfileViewModel viewModel = new();
@@ -20,7 +22,7 @@ public partial class ProfilePage : ContentPage
 
     private async void OnEditProfileButtonClicked(object sender, EventArgs e)
     {
-        await Shell.Current.GoToAsync(nameof(EditProfilePage));
+        await this.ShowPopupAsync(new EditProfilePopup(viewModel));
     }
     private async void OnSettingsClicked(object sender, EventArgs e)
     {

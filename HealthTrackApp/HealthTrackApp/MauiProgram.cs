@@ -1,5 +1,5 @@
 ﻿using Microsoft.Extensions.Logging;
-
+using CommunityToolkit.Maui;
 
 namespace HealthTrackApp
 {
@@ -10,6 +10,7 @@ namespace HealthTrackApp
             var builder = MauiApp.CreateBuilder();
             builder
                 .UseMauiApp<App>()
+                .UseMauiCommunityToolkit()
                 
                 .ConfigureFonts(fonts =>
                 {

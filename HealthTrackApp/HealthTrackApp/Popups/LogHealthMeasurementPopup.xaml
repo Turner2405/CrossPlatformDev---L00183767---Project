@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<toolkit:Popup
+    x:Class="HealthTrackApp.Popups.LogHealthMeasurementPopup"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit">
+
+    <VerticalStackLayout
+        Padding="20"
+        Spacing="12"
+        WidthRequest="280">
+
+        <Label
+            FontAttributes="Bold"
+            FontSize="22"
+            Text="{Binding Title}" />
+
+        <Label Text="{Binding Unit}" />
+
+        <Entry
+            Keyboard="Numeric"
+            Placeholder="Enter value"
+            Text="{Binding Value}" />
+
+        <Label Text="Date" />
+
+        <DatePicker Date="{Binding SelectedDate}" />
+
+        <Label Text="{Binding Message}" TextColor="{StaticResource Error}" />
+
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+
+            <Button
+                Grid.Column="0"
+                Clicked="OnCancelClicked"
+                Style="{StaticResource SecondaryButton}"
+                Text="Cancel" />
+
+            <Button
+                Grid.Column="1"
+                Clicked="OnSaveClicked"
+                Style="{StaticResource PrimaryButton}"
+                Text="Save" />
+
+        </Grid>
+
+    </VerticalStackLayout>
+
+</toolkit:Popup>

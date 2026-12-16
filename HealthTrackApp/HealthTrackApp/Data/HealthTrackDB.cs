@@ -115,6 +115,8 @@ namespace HealthTrackApp.Data
                 await _database.InsertAsync(activityType, "OR IGNORE");
             }
         }
+
+
         public async Task<UserProfile?> GetProfileAsync()
         {
             await InitialiseAsync();
@@ -122,7 +124,57 @@ namespace HealthTrackApp.Data
             return await _database.Table<UserProfile>()
                 .FirstOrDefaultAsync();
         }
+        public async Task<List<MeasurementType>> GetMeasurementTypesAsync()
+        {
+            await InitialiseAsync();
+            return await _database.Table<MeasurementType>().ToListAsync();
+        }
+        public async Task<List<HealthMeasurement>> GetMeasurementsAsync(int userId)
+        {
+            await InitialiseAsync();
+            return await _database.Table<HealthMeasurement>()
+                .Where(m => m.UserId == userId)
+                .OrderByDescending(m => m.RecordedAt)
+                .ToListAsync();
+        }
+        public async Task<List<ActivityType>> GetActivityTypesAsync()
+        {
+            await InitialiseAsync();
 
+            return await _database.Table<ActivityType>()
+                .OrderBy(a => a.Name)
+                .ToListAsync();
+        }
+        public async Task<List<Activity>> GetActivitiesAsync(int userId)
+        {
+            await InitialiseAsync();
+
+            return await _database.Table<Activity>()
+                .Where(a => a.UserId == userId)
+                .OrderByDescending(a => a.RecordedAt)
+                .ToListAsync();
+        }
+
+        public async Task<int> SaveMeasurementAsync(HealthMeasurement measurement)
+        {
+            await InitialiseAsync();
+
+            measurement.RecordedAt = measurement.RecordedAt.Date;
+            
+            var existingMeasurement = await _database.Table<HealthMeasurement>()
+                 .Where(m => m.UserId == measurement.UserId &&
+                    m.MeasurementTypeId == measurement.MeasurementTypeId &&
+                    m.RecordedAt == measurement.RecordedAt)
+        .FirstOrDefaultAsync();
+
+            if (existingMeasurement != null)
+            {
+                measurement.Id = existingMeasurement.Id;
+                return await _database.UpdateAsync(measurement);
+            }
+
+            return await _database.InsertAsync(measurement);
+        }
         public async Task<int> SaveProfileAsync(UserProfile user)
         {
             await InitialiseAsync();
@@ -133,6 +185,30 @@ namespace HealthTrackApp.Data
             }
 
             return await _database.UpdateAsync(user);
+        }
+        public async Task<int> SaveActivityAsync(Activity activity)
+        {
+            await InitialiseAsync();
+
+            if (activity.Id == 0)
+            {
+                return await _database.InsertAsync(activity);
+            }
+
+            return await _database.UpdateAsync(activity);
+        }
+
+        public async Task<int> DeleteMeasurementAsync(HealthMeasurement measurement)
+        {
+            await InitialiseAsync();
+
+            return await _database.DeleteAsync(measurement);
+        }
+        public async Task<int> DeleteActivityAsync(Activity activity)
+        {
+            await InitialiseAsync();
+
+            return await _database.DeleteAsync(activity);
         }
     }
 }

@@ -14,6 +14,7 @@ public partial class ProfilePage : ContentPage
     {
         base.OnAppearing();
         await viewModel.LoadProfileAsync();
+        await viewModel.LoadMeasurementsAsync();
     }
     private async void OnBackClicked(object sender, EventArgs e)
     {

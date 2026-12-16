@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<toolkit:Popup
+    x:Class="HealthTrackApp.Popups.LogActivityPopup"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit">
+
+    <VerticalStackLayout
+        Padding="20"
+        Spacing="12"
+        WidthRequest="280">
+
+        <Label
+            FontAttributes="Bold"
+            FontSize="22"
+            Text="Log Activity" />
+
+        <Label Text="Activity Type" />
+
+        <Picker
+            Title="Select Activity"
+            ItemDisplayBinding="{Binding Name}"
+            ItemsSource="{Binding ActivityTypes}"
+            SelectedItem="{Binding SelectedActivityType}" />
+
+        <Label Text="Duration (minutes)" />
+
+        <Entry Keyboard="Numeric" Text="{Binding Duration}" />
+
+        <Label Text="Calories Burned (kcal)" />
+
+        <Entry Keyboard="Numeric" Text="{Binding Calories}" />
+
+        <Label Text="Date" />
+
+        <DatePicker Date="{Binding SelectedDate}" />
+
+        <Label Text="{Binding Message}" TextColor="{StaticResource Error}" />
+
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+
+            <Button
+                Grid.Column="0"
+                Clicked="OnCancelClicked"
+                Style="{StaticResource SecondaryButton}"
+                Text="Cancel" />
+
+            <Button
+                Grid.Column="1"
+                Clicked="OnSaveClicked"
+                Style="{StaticResource PrimaryButton}"
+                Text="Save" />
+
+        </Grid>
+
+    </VerticalStackLayout>
+
+</toolkit:Popup>

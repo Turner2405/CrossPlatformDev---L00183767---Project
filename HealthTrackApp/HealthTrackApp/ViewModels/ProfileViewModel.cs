@@ -9,6 +9,12 @@ namespace HealthTrackApp.ViewModels
         [ObservableProperty]
         private UserProfile user = new();
 
+        [ObservableProperty]
+        public partial string Height { get; set; } = "";
+
+        [ObservableProperty]
+        public partial string Weight { get; set; } = "";
+
         private readonly HealthTrackDB Database = new();
         public async Task LoadProfileAsync()
         {
@@ -45,6 +51,26 @@ namespace HealthTrackApp.ViewModels
             await Database.SaveProfileAsync(profile);
 
             User = profile;
+            await LoadMeasurementsAsync();
+        }
+
+        public async Task LoadMeasurementsAsync()
+        {
+            var measurements = await Database.GetMeasurementsAsync(User.Id);
+
+            var height = measurements.FirstOrDefault(
+                m => m.MeasurementTypeId == 2);
+
+            var weight = measurements.FirstOrDefault(
+                m => m.MeasurementTypeId == 1);
+
+            Height = height == null
+                ? "Not recorded"
+                : $"{height.Value:0.##}";
+
+            Weight = weight == null
+                ? "Not recorded"
+                : $"{weight.Value:0.##}";
         }
     }
 }

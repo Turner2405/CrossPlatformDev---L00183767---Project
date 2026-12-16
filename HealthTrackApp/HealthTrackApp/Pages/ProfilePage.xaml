@@ -140,7 +140,7 @@
                             Grid.Column="1"
                             FontAttributes="Bold"
                             FontSize="15"
-                            Text="180 cm"
+                            Text="{Binding Height, StringFormat='{0} cm'}"
                             TextColor="{StaticResource SecondaryDarkText}" />
                     </VerticalStackLayout>
 
@@ -162,7 +162,7 @@
                             Grid.Column="1"
                             FontAttributes="Bold"
                             FontSize="15"
-                            Text="75 Kg"
+                            Text="{Binding Weight, StringFormat='{0} kg'}"
                             TextColor="{StaticResource SecondaryDarkText}" />
                     </VerticalStackLayout>
 

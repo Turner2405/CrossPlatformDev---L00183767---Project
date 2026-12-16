@@ -47,6 +47,7 @@
                         Grid.Row="0"
                         Padding="14"
                         BackgroundColor="#D5ffff"
+                        Clicked="OnLogMeasurementClicked"
                         CornerRadius="14"
                         FontAttributes="Bold"
                         FontSize="20"
@@ -99,7 +100,7 @@
                                     <Label
                                         FontAttributes="Bold"
                                         FontSize="50"
-                                        Text="75.6"
+                                        Text="{Binding Weight}"
                                         TextColor="{StaticResource Primary}"
                                         VerticalOptions="Center" />
 

@@ -1,6 +1,9 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
-using HealthTrackApp.Models;
+﻿using Android.App;
+using CommunityToolkit.Mvvm.ComponentModel;
 using HealthTrackApp.Data;
+using HealthTrackApp.Models;
+using HealthTrackApp.Services;
+using Xamarin.Google.Crypto.Tink.Signature;
 
 namespace HealthTrackApp.ViewModels
 {
@@ -15,7 +18,15 @@ namespace HealthTrackApp.ViewModels
         [ObservableProperty]
         public partial string Weight { get; set; } = "";
 
+        [ObservableProperty]
+        public partial List<MeasurementLogDisplay> PreviousMeasurements { get; set; } = new();
+
+        [ObservableProperty]
+        public partial string WeightChangeText { get; set; } = string.Empty;
+
         private readonly HealthTrackDB Database = new();
+        private readonly HealthDataService service = new();
+
         public async Task LoadProfileAsync()
         {
             var profile = await Database.GetProfileAsync(); 
@@ -71,6 +82,47 @@ namespace HealthTrackApp.ViewModels
             Weight = weight == null
                 ? "Not recorded"
                 : $"{weight.Value:0.##}";
+        }
+        public async Task LoadPreviousMeasurementsAsync()
+        {
+            var measurements = (await service.GetMeasurementsAsync())
+                .Where(m => m.MeasurementTypeId is 1 or 2 )
+                .OrderByDescending(m => m.RecordedAt)
+                .ToList();
+            PreviousMeasurements = measurements.Select(m => 
+            {
+                var previous = measurements.FirstOrDefault(p => p.MeasurementTypeId == m.MeasurementTypeId && p.RecordedAt < m.RecordedAt);
+
+                return new MeasurementLogDisplay
+                {
+                    Measurement = m,
+                    Change = previous == null ? null : m.Value - previous.Value
+                };
+            }).ToList();
+
+            WeightChangeText = PreviousMeasurements.FirstOrDefault(m => m.Measurement.MeasurementTypeId == 1)?.ChangeText ?? "";
+        }
+        public class MeasurementLogDisplay
+        {
+            public HealthMeasurement Measurement { get; set; } = new();
+
+            public string Name =>
+                Measurement.MeasurementTypeId == 1 ? "Weight" : "Height";
+
+            public string Unit =>
+                Measurement.MeasurementTypeId == 1 ? "kg" : "cm";
+
+            public string Icon =>
+                Measurement.MeasurementTypeId == 1
+                    ? "weight.png"
+                    : "ruler.png";
+
+            public string DisplayText =>
+            $"{Name} | {Measurement.Value:0.##} {Unit} | {ChangeText}";
+
+            public double? Change { get; set; }
+
+            public string ChangeText => Change.HasValue ? $"{Change.Value:+0.##;-0.##;0} {Unit}" : "";
         }
     }
 }

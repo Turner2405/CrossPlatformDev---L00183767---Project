@@ -6,7 +6,87 @@
     Title="Goals"
     BackgroundColor="{StaticResource PageBackground}">
 
+    <ContentPage.Resources>
+
+        <DataTemplate x:Key="GoalCardTemplate">
+
+            <Border Style="{StaticResource GoalCard}">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Grid ColumnDefinitions="*,Auto">
+
+                        <HorizontalStackLayout Spacing="8">
+
+                            <Image Style="{StaticResource GoalCardIcon}" />
+
+                            <Label Style="{StaticResource GoalCardTitle}" Text="{Binding Name}" />
+
+                        </HorizontalStackLayout>
+
+                        <Label
+                            Grid.Column="1"
+                            Style="{StaticResource Description}"
+                            Text="{Binding Goal.Period}"
+                            VerticalOptions="Center" />
+
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,Auto">
+
+                        <Label Style="{StaticResource GoalCardTarget}" Text="{Binding TargetText}" />
+
+                        <Label
+                            Grid.Column="1"
+                            FontAttributes="Bold"
+                            IsVisible="{Binding SupportsProgress}"
+                            Text="{Binding ProgressPercentage}"
+                            TextColor="{StaticResource PrimaryDarkText}"
+                            VerticalOptions="Center" />
+
+                    </Grid>
+
+                    <ProgressBar
+                        IsVisible="{Binding SupportsProgress}"
+                        Progress="{Binding Progress}"
+                        Style="{StaticResource GoalProgressBar}" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+
+                        <Button
+                            Clicked="OnEditGoalClicked"
+                            CommandParameter="{Binding Goal}"
+                            Style="{StaticResource GoalCardEditButton}"
+                            Text="Edit Goal" />
+
+                        <Button
+                            Grid.Column="1"
+                            Clicked="OnDeleteGoalClicked"
+                            CommandParameter="{Binding Goal}"
+                            IsVisible="{Binding CanDelete}"
+                            Style="{StaticResource SecondaryButton}"
+                            Text="Delete" />
+
+                        <Button
+                            Grid.Column="1"
+                            Clicked="OnLogGoalClicked"
+                            CommandParameter="{Binding Goal}"
+                            IsVisible="{Binding CanLogMeasurement}"
+                            Style="{StaticResource GoalCardEditButton}"
+                            Text="{Binding LogButtonText}" />
+
+                    </Grid>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+        </DataTemplate>
+
+    </ContentPage.Resources>
+
     <Shell.TitleView>
+
         <Grid
             Padding="10"
             ColumnDefinitions="*,auto,auto,auto"
@@ -14,6 +94,7 @@
             HeightRequest="70"
             HorizontalOptions="Start"
             WidthRequest="400">
+
             <Label
                 Grid.Column="0"
                 FontAttributes="Bold"
@@ -23,294 +104,53 @@
                 VerticalOptions="Center" />
 
             <ImageButton
-                Grid.Row="0"
-                Grid.Column="4"
+                Grid.Column="3"
                 Clicked="OnProfileClicked"
                 HeightRequest="50"
                 HorizontalOptions="End"
                 Source="profile.png"
                 WidthRequest="50" />
+
         </Grid>
+
     </Shell.TitleView>
-    <Grid RowDefinitions="*,Auto">
 
-        <ScrollView Grid.Row="0">
-            <VerticalStackLayout Padding="20" Spacing="20">
+    <ScrollView>
 
-                <VerticalStackLayout Spacing="4">
-                    <Label Style="{StaticResource PageTitle}" Text="My Goals" />
+        <VerticalStackLayout Padding="20" Spacing="20">
 
-                    <Label Style="{StaticResource Description}" Text="Build healthy habits, one day at a time." />
-                </VerticalStackLayout>
+            <VerticalStackLayout Spacing="4">
 
-                <Border
-                    Padding="18"
-                    BackgroundColor="{StaticResource Secondary}"
-                    Style="{StaticResource Card}">
+                <Label Style="{StaticResource PageTitle}" Text="My Goals" />
 
-                    <VerticalStackLayout Spacing="12">
+                <Label Style="{StaticResource Description}" Text="Build healthy habits, one day at a time." />
 
-                        <Grid ColumnDefinitions="*,Auto">
-                            <VerticalStackLayout Spacing="4">
-                                <Label
-                                    Style="{StaticResource SectionTitle}"
-                                    Text="Daily Steps"
-                                    TextColor="{StaticResource PrimaryDarkText}" />
 
-                                <Label
-                                    Style="{StaticResource Description}"
-                                    Text="7,240 of 10,000 steps"
-                                    TextColor="{StaticResource PrimaryDarkText}" />
-                            </VerticalStackLayout>
-
-                            <Label
-                                Grid.Column="1"
-                                FontAttributes="Bold"
-                                FontSize="20"
-                                Text="72%"
-                                TextColor="{StaticResource PrimaryDark}"
-                                VerticalOptions="Center" />
-                        </Grid>
-
-                        <ProgressBar
-                            BackgroundColor="Transparent"
-                            HeightRequest="10"
-                            Progress="0.724"
-                            ProgressColor="{StaticResource Primary}" />
-
-                        <Label
-                            Style="{StaticResource Description}"
-                            Text="Keep going! You're nearly there."
-                            TextColor="{StaticResource PrimaryDarkText}" />
-
-                    </VerticalStackLayout>
-                </Border>
-
-                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
-
-                    <Border Padding="14" Style="{StaticResource Card}">
-
-                        <VerticalStackLayout Spacing="10">
-                            <Image
-                                HeightRequest="32"
-                                HorizontalOptions="Start"
-                                Source="moon.png"
-                                WidthRequest="32" />
-
-                            <Label
-                                Style="{StaticResource SectionTitle}"
-                                Text="Sleep"
-                                TextColor="{StaticResource SleepText}" />
-
-                            <Label Style="{StaticResource Description}" Text="7h 45m / 8h" />
-
-                            <ProgressBar
-                                BackgroundColor="Transparent"
-                                Progress="0.97"
-                                ProgressColor="{StaticResource SleepText}" />
-
-                            <Button
-                                FontSize="13"
-                                Style="{StaticResource SecondaryButton}"
-                                Text="Edit Goal" />
-                        </VerticalStackLayout>
-                    </Border>
-
-                    <Border
-                        Grid.Column="1"
-                        Padding="14"
-                        Style="{StaticResource Card}">
-
-                        <VerticalStackLayout Spacing="10">
-                            <Image
-                                HeightRequest="32"
-                                HorizontalOptions="Start"
-                                Source="workout.png"
-                                WidthRequest="32" />
-
-                            <Label
-                                Style="{StaticResource SectionTitle}"
-                                Text="Exercise"
-                                TextColor="{StaticResource ActivityText}" />
-
-                            <Label Style="{StaticResource Description}" Text="3 of 5 sessions" />
-
-                            <ProgressBar
-                                BackgroundColor="Transparent"
-                                Progress="0.6"
-                                ProgressColor="{StaticResource ActivityText}" />
-
-                            <Button
-                                FontSize="13"
-                                Style="{StaticResource SecondaryButton}"
-                                Text="Edit Goal" />
-                        </VerticalStackLayout>
-                    </Border>
-
-                </Grid>
-
-                <Border
-                    Padding="16"
-                    BackgroundColor="{StaticResource WaterBackground}"
-                    Style="{StaticResource Card}">
-
-                    <VerticalStackLayout Spacing="12">
-
-                        <Label
-                            Style="{StaticResource SectionTitle}"
-                            Text="Water Intake"
-                            TextColor="{StaticResource WaterText}" />
-
-                        <Grid ColumnDefinitions="*,Auto">
-                            <Label
-                                FontSize="14"
-                                Text="1.5 L of 2 L"
-                                TextColor="{StaticResource WaterText}" />
-
-                            <Label
-                                Grid.Column="1"
-                                FontAttributes="Bold"
-                                FontSize="14"
-                                Text="75%"
-                                TextColor="{StaticResource WaterText}" />
-                        </Grid>
-
-                        <ProgressBar
-                            BackgroundColor="Transparent"
-                            Progress="0.75"
-                            ProgressColor="{StaticResource WaterText}" />
-
-                        <Button Style="{StaticResource SecondaryButton}" Text="Edit Goal" />
-
-                    </VerticalStackLayout>
-                </Border>
-
-                <VerticalStackLayout Spacing="12">
-                    <Label Style="{StaticResource SectionTitle}" Text="Weekly Activity" />
-
-                    <Label Style="{StaticResource Description}" Text="Daily step goal: 10,000" />
-
-                    <Border Padding="16" Style="{StaticResource Card}">
-
-                        <VerticalStackLayout Spacing="14">
-
-                            <Grid ColumnDefinitions="35,*,40">
-                                <Label Text="Mon" TextColor="{StaticResource Gray600}" />
-                                <ProgressBar
-                                    Grid.Column="1"
-                                    Progress="1"
-                                    ProgressColor="{StaticResource Primary}"
-                                    VerticalOptions="Center" />
-                                <Label
-                                    Grid.Column="2"
-                                    FontSize="11"
-                                    Text="100%"
-                                    TextColor="{StaticResource Gray600}" />
-                            </Grid>
-
-                            <Grid ColumnDefinitions="35,*,40">
-                                <Label Text="Tue" TextColor="{StaticResource Gray600}" />
-                                <ProgressBar
-                                    Grid.Column="1"
-                                    Progress="0.72"
-                                    ProgressColor="{StaticResource Primary}"
-                                    VerticalOptions="Center" />
-                                <Label
-                                    Grid.Column="2"
-                                    FontSize="11"
-                                    Text="72%"
-                                    TextColor="{StaticResource Gray600}" />
-                            </Grid>
-
-                            <Grid ColumnDefinitions="35,*,40">
-                                <Label Text="Wed" TextColor="{StaticResource Gray600}" />
-                                <ProgressBar
-                                    Grid.Column="1"
-                                    Progress="1"
-                                    ProgressColor="{StaticResource Primary}"
-                                    VerticalOptions="Center" />
-                                <Label
-                                    Grid.Column="2"
-                                    FontSize="11"
-                                    Text="100%"
-                                    TextColor="{StaticResource Gray600}" />
-                            </Grid>
-
-                            <Grid ColumnDefinitions="35,*,40">
-                                <Label Text="Thu" TextColor="{StaticResource Gray600}" />
-                                <ProgressBar
-                                    Grid.Column="1"
-                                    Progress="0.48"
-                                    ProgressColor="{StaticResource Primary}"
-                                    VerticalOptions="Center" />
-                                <Label
-                                    Grid.Column="2"
-                                    FontSize="11"
-                                    Text="48%"
-                                    TextColor="{StaticResource Gray600}" />
-                            </Grid>
-
-                            <Grid ColumnDefinitions="35,*,40">
-                                <Label Text="Fri" TextColor="{StaticResource Gray600}" />
-                                <ProgressBar
-                                    Grid.Column="1"
-                                    Progress="0.85"
-                                    ProgressColor="{StaticResource Primary}"
-                                    VerticalOptions="Center" />
-                                <Label
-                                    Grid.Column="2"
-                                    FontSize="11"
-                                    Text="85%"
-                                    TextColor="{StaticResource Gray600}" />
-                            </Grid>
-
-                            <Grid ColumnDefinitions="35,*,40">
-                                <Label Text="Sat" TextColor="{StaticResource Gray600}" />
-                                <ProgressBar
-                                    Grid.Column="1"
-                                    Progress="1"
-                                    ProgressColor="{StaticResource Primary}"
-                                    VerticalOptions="Center" />
-                                <Label
-                                    Grid.Column="2"
-                                    FontSize="11"
-                                    Text="100%"
-                                    TextColor="{StaticResource Gray600}" />
-                            </Grid>
-
-                            <Grid ColumnDefinitions="35,*,40">
-                                <Label Text="Sun" TextColor="{StaticResource Gray600}" />
-                                <ProgressBar
-                                    Grid.Column="1"
-                                    Progress="0.6"
-                                    ProgressColor="{StaticResource Primary}"
-                                    VerticalOptions="Center" />
-                                <Label
-                                    Grid.Column="2"
-                                    FontSize="11"
-                                    Text="60%"
-                                    TextColor="{StaticResource Gray600}" />
-                            </Grid>
-
-                            <Label
-                                FontAttributes="Bold"
-                                FontSize="14"
-                                Text="You reached your step goal on 3 of 7 days."
-                                TextColor="{StaticResource PrimaryDarkText}" />
-
-                        </VerticalStackLayout>
-                    </Border>
-                </VerticalStackLayout>
-
-                <Button
-                    FontAttributes="Bold"
-                    FontSize="17"
-                    HeightRequest="58"
-                    Style="{StaticResource PrimaryButton}"
-                    Text="+  Add New Goal" />
 
             </VerticalStackLayout>
-        </ScrollView>
 
-    </Grid>
+            <VerticalStackLayout
+                BindableLayout.ItemTemplate="{StaticResource GoalCardTemplate}"
+                BindableLayout.ItemsSource="{Binding FixedGoals}"
+                Spacing="12" />
+
+            <Label Style="{StaticResource SectionTitle}" Text="Custom Goals" />
+
+            <VerticalStackLayout
+                BindableLayout.ItemTemplate="{StaticResource GoalCardTemplate}"
+                BindableLayout.ItemsSource="{Binding CustomGoals}"
+                Spacing="12" />
+
+            <Button
+                Clicked="OnAddGoalClicked"
+                FontAttributes="Bold"
+                FontSize="17"
+                HeightRequest="58"
+                Style="{StaticResource PrimaryButton}"
+                Text="+ Add New Goal" />
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
 </ContentPage>

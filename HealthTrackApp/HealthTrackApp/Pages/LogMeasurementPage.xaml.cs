@@ -18,12 +18,14 @@ public partial class LogMeasurementPage : ContentPage
         base.OnAppearing();
         await _viewModel.LoadProfileAsync();
         await _viewModel.LoadMeasurementsAsync();
+        await _viewModel.LoadPreviousMeasurementsAsync();
     }
     private async void OnLogMeasurementClicked(object sender, EventArgs e)
     {
         await this.ShowPopupAsync(new MeasurementPopup());
 
         await _viewModel.LoadMeasurementsAsync();
+        await _viewModel.LoadPreviousMeasurementsAsync();
     }
 
 

@@ -116,7 +116,42 @@ namespace HealthTrackApp.Data
             }
         }
 
-
+        public async Task SeedDefaultGoalsAsync(int userId)
+        {
+            System.Diagnostics.Debug.WriteLine(
+                    $"Seeding default goals for user {userId}");
+            var goals = new List<Goal>
+            {
+            new Goal
+            {
+                UserId = userId,
+                MeasurementTypeId = 3,
+                TargetValue = 10000,
+                Period = GoalPeriod.Daily
+            },
+            new Goal
+            {
+                UserId = userId,
+                MeasurementTypeId = 5,
+                TargetValue = 8,
+                Period = GoalPeriod.Daily
+            },
+            new Goal
+            {
+                UserId = userId,
+                MeasurementTypeId = 6,
+                TargetValue = 2000,
+                Period = GoalPeriod.Daily
+            }
+            };
+            foreach (var goal in goals)
+            {
+                int result = await _database.InsertAsync(goal, "OR IGNORE");
+                System.Diagnostics.Debug.WriteLine(
+                $"Goal type: {goal.MeasurementTypeId}, Rows inserted: {result}");
+            }
+            System.Diagnostics.Debug.WriteLine("Seeding default goals");
+        }
         public async Task<UserProfile?> GetProfileAsync()
         {
             await InitialiseAsync();
@@ -154,6 +189,16 @@ namespace HealthTrackApp.Data
                 .OrderByDescending(a => a.RecordedAt)
                 .ToListAsync();
         }
+        public async Task<List<Goal>> GetGoalsAsync(int userId)
+        {
+            await InitialiseAsync();
+
+            await SeedDefaultGoalsAsync(userId);
+
+            return await _database.Table<Goal>()
+                .Where(g => g.UserId == userId)
+                .ToListAsync();
+        }
 
         public async Task<int> SaveMeasurementAsync(HealthMeasurement measurement)
         {
@@ -170,6 +215,10 @@ namespace HealthTrackApp.Data
             if (existingMeasurement != null)
             {
                 measurement.Id = existingMeasurement.Id;
+                if(measurement.MeasurementTypeId is 3 or 6)
+                {
+                    measurement.Value += existingMeasurement.Value;
+                }
                 return await _database.UpdateAsync(measurement);
             }
 
@@ -197,7 +246,15 @@ namespace HealthTrackApp.Data
 
             return await _database.UpdateAsync(activity);
         }
-
+        public async Task<int> SaveGoalAsync(Goal goal)
+        {
+            await InitialiseAsync();
+            if (goal.Id == 0)
+            {
+                return await _database.InsertAsync(goal);
+            }
+            return await _database.UpdateAsync(goal);
+        }
         public async Task<int> DeleteMeasurementAsync(HealthMeasurement measurement)
         {
             await InitialiseAsync();
@@ -209,6 +266,12 @@ namespace HealthTrackApp.Data
             await InitialiseAsync();
 
             return await _database.DeleteAsync(activity);
+        }
+        public async Task<int> DeleteGoalAsync(Goal goal)
+        {
+            await InitialiseAsync();
+
+            return await _database.DeleteAsync(goal);
         }
     }
 }

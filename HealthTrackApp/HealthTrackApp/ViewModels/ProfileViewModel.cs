@@ -1,9 +1,9 @@
-﻿using Android.App;
+﻿
 using CommunityToolkit.Mvvm.ComponentModel;
 using HealthTrackApp.Data;
 using HealthTrackApp.Models;
 using HealthTrackApp.Services;
-using Xamarin.Google.Crypto.Tink.Signature;
+
 
 namespace HealthTrackApp.ViewModels
 {
@@ -17,6 +17,12 @@ namespace HealthTrackApp.ViewModels
 
         [ObservableProperty]
         public partial string Weight { get; set; } = "";
+
+        [ObservableProperty]
+        public partial string WeightUnit { get; set; } = "kg";
+
+        [ObservableProperty]
+        public partial string WeightWithUnit { get; set; } = string.Empty;
 
         [ObservableProperty]
         public partial List<MeasurementLogDisplay> PreviousMeasurements { get; set; } = new();
@@ -79,9 +85,15 @@ namespace HealthTrackApp.ViewModels
                 ? "Not recorded"
                 : $"{height.Value:0.##}";
 
+            WeightUnit = UnitPreferences.WeightUnit;
+
             Weight = weight == null
                 ? "Not recorded"
-                : $"{weight.Value:0.##}";
+                : $"{UnitPreferences.ConvertWeight(weight.Value):0.##}";
+
+            WeightWithUnit = weight == null
+                ? "Not recorded"
+                : $"{Weight} {WeightUnit}";
         }
         public async Task LoadPreviousMeasurementsAsync()
         {
@@ -110,7 +122,9 @@ namespace HealthTrackApp.ViewModels
                 Measurement.MeasurementTypeId == 1 ? "Weight" : "Height";
 
             public string Unit =>
-                Measurement.MeasurementTypeId == 1 ? "kg" : "cm";
+                Measurement.MeasurementTypeId == 1
+                    ? UnitPreferences.WeightUnit
+                    : "cm";
 
             public string Icon =>
                 Measurement.MeasurementTypeId == 1
@@ -118,11 +132,25 @@ namespace HealthTrackApp.ViewModels
                     : "ruler.png";
 
             public string DisplayText =>
-            $"{Name} | {Measurement.Value:0.##} {Unit} | {ChangeText}";
+                Change.HasValue
+                    ? $"{Name} | {DisplayValue:0.##} {Unit} | {ChangeText}"
+                    : $"{Name} | {DisplayValue:0.##} {Unit}";
+            public double DisplayValue =>
+                Measurement.MeasurementTypeId == 1
+                    ? UnitPreferences.ConvertWeight(Measurement.Value)
+                    : Measurement.Value;
+
+            public double? DisplayChange =>
+                Measurement.MeasurementTypeId == 1 && Change.HasValue
+                    ? UnitPreferences.ConvertWeight(Change.Value)
+                    : Change;
 
             public double? Change { get; set; }
 
-            public string ChangeText => Change.HasValue ? $"{Change.Value:+0.##;-0.##;0} {Unit}" : "";
+            public string ChangeText =>
+                DisplayChange.HasValue
+                    ? $"{DisplayChange.Value:+0.##;-0.##;0} {Unit}"
+                    : "";
         }
     }
 }

@@ -141,7 +141,7 @@
 
                             <Label
                                 FontSize="13"
-                                Text="Choose your preferred distance unit"
+                                Text="Distance Display"
                                 TextColor="{StaticResource PrimaryDark}" />
                         </VerticalStackLayout>
 
@@ -159,7 +159,7 @@
                                 Title="Select unit"
                                 FontSize="13"
                                 HorizontalOptions="Fill"
-                                SelectedIndex="0"
+                                SelectedIndex="{Binding WeightUnitIndex, Mode=TwoWay}"
                                 TextColor="{StaticResource PrimaryDark}"
                                 VerticalOptions="Center">
 
@@ -188,7 +188,7 @@
 
                             <Label
                                 FontSize="13"
-                                Text="Choose your preferred weight unit"
+                                Text="Weight Display"
                                 TextColor="{StaticResource PrimaryDark}" />
                         </VerticalStackLayout>
 
@@ -206,7 +206,7 @@
                                 Title="Select unit"
                                 FontSize="13"
                                 HorizontalOptions="Fill"
-                                SelectedIndex="0"
+                                SelectedIndex="{Binding WeightUnitIndex, Mode=TwoWay}"
                                 TextColor="{StaticResource PrimaryDark}"
                                 VerticalOptions="Center">
 

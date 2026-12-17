@@ -1,5 +1,6 @@
 ﻿using HealthTrackApp.Pages;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Maui.ApplicationModel;
 
 namespace HealthTrackApp
 {
@@ -8,8 +9,7 @@ namespace HealthTrackApp
         public App()
         {
             InitializeComponent();
-            
-
+            UserAppTheme = AppTheme.Light;
         }
 
         protected override Window CreateWindow(IActivationState? activationState)

@@ -83,8 +83,16 @@
                             Stroke="DeepSkyBlue"
                             StrokeShape="RoundRectangle 20"
                             StrokeThickness="6"
-                            WidthRequest="170">
+                            WidthRequest="160">
 
+                            <Border.Triggers>
+                                <DataTrigger
+                                    Binding="{Binding WeightUnit}"
+                                    TargetType="Border"
+                                    Value="lbs">
+                                    <Setter Property="WidthRequest" Value="190" />
+                                </DataTrigger>
+                            </Border.Triggers>
                             <Grid
                                 Padding="10"
                                 ColumnDefinitions="*,45"
@@ -99,7 +107,9 @@
                                     <!--  the labels will be replaced with the variables during the backend completion  -->
                                     <Label
                                         FontAttributes="Bold"
-                                        FontSize="50"
+                                        FontSize="34"
+                                        HorizontalOptions="Center"
+                                        LineBreakMode="NoWrap"
                                         Text="{Binding Weight}"
                                         TextColor="{StaticResource Primary}"
                                         VerticalOptions="Center" />
@@ -107,7 +117,7 @@
                                     <Label
                                         FontAttributes="Bold"
                                         FontSize="15"
-                                        Text="Kgs"
+                                        Text="{Binding WeightUnit}"
                                         TextColor="{StaticResource Primary}"
                                         VerticalOptions="End" />
 

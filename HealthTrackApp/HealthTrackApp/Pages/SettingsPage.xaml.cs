@@ -1,3 +1,4 @@
+using HealthTrackApp.ViewModels;
 namespace HealthTrackApp.Pages;
 
 public partial class SettingsPage : ContentPage
@@ -5,7 +6,8 @@ public partial class SettingsPage : ContentPage
 	public SettingsPage()
 	{
 		InitializeComponent();
-	}
+        BindingContext = new SettingsViewModel();
+    }
 
     public async void OnProfileClicked(object sender, EventArgs e)
     {

@@ -61,372 +61,99 @@
                         Style="{StaticResource ActivityButton}"
                         Text="Log Activity" />
                 </HorizontalStackLayout>
-                <Grid>
-                    <VerticalStackLayout Spacing="5">
-                        <Label
-                            FontAttributes="Bold"
-                            FontSize="20"
-                            Text="Previous Activties"
-                            TextColor="{StaticResource Primary}" />
-                        <Border
-                            Padding="0"
-                            BackgroundColor="White"
-                            Stroke="#DDEFEF"
-                            StrokeShape="RoundRectangle 18"
-                            StrokeThickness="1.5">
+                <VerticalStackLayout Spacing="10">
 
-                            <Grid ColumnDefinitions="6,*">
+                    <Label Style="{StaticResource SectionTitle}" Text="Previous Activities" />
 
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding PreviousActivities}" Spacing="10">
 
-                                <Border
-                                    Grid.Column="0"
-                                    BackgroundColor="{StaticResource Primary}"
-                                    StrokeShape="RoundRectangle 3"
-                                    StrokeThickness="0" />
+                        <BindableLayout.ItemTemplate>
 
-                                <!--  details  -->
-                                <Grid
-                                    Grid.Column="1"
-                                    Padding="14"
-                                    ColumnDefinitions="68,*,Auto"
-                                    ColumnSpacing="14"
-                                    VerticalOptions="Center">
+                            <DataTemplate>
 
-                                    <Border
-                                        Grid.Column="0"
-                                        BackgroundColor="#D2F0E9"
-                                        HeightRequest="64"
-                                        StrokeShape="RoundRectangle 32"
-                                        StrokeThickness="0"
-                                        VerticalOptions="Center"
-                                        WidthRequest="64">
+                                <Border Padding="0" Style="{StaticResource Card}">
 
-                                        <Image
-                                            HeightRequest="50"
-                                            Source="walk.png"
-                                            WidthRequest="40" />
+                                    <Grid ColumnDefinitions="6,*">
 
-                                    </Border>
+                                        <Border
+                                            Grid.Column="0"
+                                            BackgroundColor="{StaticResource Primary}"
+                                            StrokeShape="RoundRectangle 3"
+                                            StrokeThickness="0">
 
-                                    <!--  Activity information  -->
-                                    <VerticalStackLayout
-                                        Grid.Column="1"
-                                        Spacing="6"
-                                        VerticalOptions="Center">
+                                            <Border.Triggers>
 
-                                        <Label
-                                            FontAttributes="Bold"
-                                            FontSize="17"
-                                            Text="Morning Walk"
-                                            TextColor="#075456" />
+                                                <DataTrigger
+                                                    Binding="{Binding IsSport}"
+                                                    TargetType="Border"
+                                                    Value="True">
 
-                                        <Label
-                                            FontSize="14"
-                                            Text="Walk | 30 minutes | 350 kcal"
-                                            TextColor="#68858B" />
+                                                    <Setter Property="BackgroundColor" Value="{StaticResource Tertiary}" />
 
-                                    </VerticalStackLayout>
+                                                </DataTrigger>
 
-                                    <!--  View details date  -->
-                                    <Label
-                                        Grid.Column="2"
-                                        FontAttributes="Bold"
-                                        FontSize="10"
-                                        HorizontalOptions="Center"
-                                        Text="19/10/2026"
-                                        TextColor="#68858B"
-                                        VerticalOptions="Center" />
-                                </Grid>
-                            </Grid>
-                        </Border>
-                        <Border
-                            Padding="0"
-                            BackgroundColor="White"
-                            Stroke="#DDEFEF"
-                            StrokeShape="RoundRectangle 18"
-                            StrokeThickness="1.5">
+                                            </Border.Triggers>
 
-                            <Grid ColumnDefinitions="6,*">
+                                        </Border>
 
+                                        <Grid
+                                            Grid.Column="1"
+                                            Padding="14"
+                                            ColumnDefinitions="68,*,Auto"
+                                            ColumnSpacing="10"
+                                            VerticalOptions="Center">
 
-                                <Border
-                                    Grid.Column="0"
-                                    BackgroundColor="{StaticResource Tertiary}"
-                                    StrokeShape="RoundRectangle 3"
-                                    StrokeThickness="0" />
+                                            <Border
+                                                Grid.Column="0"
+                                                BackgroundColor="{StaticResource Secondary}"
+                                                HeightRequest="64"
+                                                StrokeShape="RoundRectangle 32"
+                                                StrokeThickness="0"
+                                                VerticalOptions="Center"
+                                                WidthRequest="64">
 
-                                <!--  details  -->
-                                <Grid
-                                    Grid.Column="1"
-                                    Padding="14"
-                                    ColumnDefinitions="68,*,Auto"
-                                    ColumnSpacing="14"
-                                    VerticalOptions="Center">
+                                                <Image
+                                                    HeightRequest="50"
+                                                    Source="{Binding Icon}"
+                                                    WidthRequest="40" />
 
-                                    <Border
-                                        Grid.Column="0"
-                                        BackgroundColor="#D2F0E9"
-                                        HeightRequest="64"
-                                        StrokeShape="RoundRectangle 32"
-                                        StrokeThickness="0"
-                                        VerticalOptions="Center"
-                                        WidthRequest="64">
+                                            </Border>
 
-                                        <Image
-                                            HeightRequest="50"
-                                            Source="bjj.png"
-                                            WidthRequest="40" />
+                                            <VerticalStackLayout
+                                                Grid.Column="1"
+                                                Spacing="6"
+                                                VerticalOptions="Center">
 
-                                    </Border>
+                                                <Label
+                                                    FontAttributes="Bold"
+                                                    FontSize="17"
+                                                    Text="{Binding Name}"
+                                                    TextColor="{StaticResource PrimaryDarkText}" />
 
-                                    <!--  Activity information  -->
-                                    <VerticalStackLayout
-                                        Grid.Column="1"
-                                        Spacing="6"
-                                        VerticalOptions="Center">
+                                                <Label Style="{StaticResource Description}" Text="{Binding Details}" />
 
-                                        <Label
-                                            FontAttributes="Bold"
-                                            FontSize="17"
-                                            Text="BJJ Training"
-                                            TextColor="#075456" />
+                                            </VerticalStackLayout>
 
-                                        <Label
-                                            FontSize="14"
-                                            Text="BJJ | 1 hr 30 minutes | 800 kcal"
-                                            TextColor="#68858B" />
+                                            <Label
+                                                Grid.Column="2"
+                                                FontSize="10"
+                                                Style="{StaticResource Description}"
+                                                Text="{Binding Activity.RecordedAt, StringFormat='{0:dd/MM/yyyy}'}"
+                                                VerticalOptions="Center" />
 
-                                    </VerticalStackLayout>
+                                        </Grid>
 
-                                    <!--  View details date  -->
-                                    <Label
-                                        Grid.Column="2"
-                                        FontAttributes="Bold"
-                                        FontSize="10"
-                                        HorizontalOptions="Center"
-                                        Text="18/10/2026"
-                                        TextColor="#68858B"
-                                        VerticalOptions="Center" />
-                                </Grid>
-                            </Grid>
-                        </Border>
-                        <Border
-                            Padding="0"
-                            BackgroundColor="White"
-                            Stroke="#DDEFEF"
-                            StrokeShape="RoundRectangle 18"
-                            StrokeThickness="1.5">
+                                    </Grid>
 
-                            <Grid ColumnDefinitions="6,*">
+                                </Border>
 
+                            </DataTemplate>
 
-                                <Border
-                                    Grid.Column="0"
-                                    BackgroundColor="{StaticResource Primary}"
-                                    StrokeShape="RoundRectangle 3"
-                                    StrokeThickness="0" />
-
-                                <!--  details  -->
-                                <Grid
-                                    Grid.Column="1"
-                                    Padding="14"
-                                    ColumnDefinitions="68,*,Auto"
-                                    ColumnSpacing="14"
-                                    VerticalOptions="Center">
-
-                                    <Border
-                                        Grid.Column="0"
-                                        BackgroundColor="#D2F0E9"
-                                        HeightRequest="64"
-                                        StrokeShape="RoundRectangle 32"
-                                        StrokeThickness="0"
-                                        VerticalOptions="Center"
-                                        WidthRequest="64">
-
-                                        <Image
-                                            HeightRequest="50"
-                                            Source="run.png"
-                                            WidthRequest="40" />
-
-                                    </Border>
-
-                                    <!--  Activity information  -->
-                                    <VerticalStackLayout
-                                        Grid.Column="1"
-                                        Spacing="6"
-                                        VerticalOptions="Center">
-
-                                        <Label
-                                            FontAttributes="Bold"
-                                            FontSize="17"
-                                            Text="Evening Run"
-                                            TextColor="#075456" />
-
-                                        <Label
-                                            FontSize="14"
-                                            Text="Run | 30 minutes | 400 kcal"
-                                            TextColor="#68858B" />
-
-                                    </VerticalStackLayout>
-
-                                    <!--  View details date  -->
-                                    <Label
-                                        Grid.Column="2"
-                                        FontAttributes="Bold"
-                                        FontSize="10"
-                                        HorizontalOptions="Center"
-                                        Text="17/10/2026"
-                                        TextColor="#68858B"
-                                        VerticalOptions="Center" />
-                                </Grid>
-                            </Grid>
-                        </Border>
-                        <Border
-                            Padding="0"
-                            BackgroundColor="White"
-                            Stroke="#DDEFEF"
-                            StrokeShape="RoundRectangle 18"
-                            StrokeThickness="1.5">
-
-                            <Grid ColumnDefinitions="6,*">
-
-
-                                <Border
-                                    Grid.Column="0"
-                                    BackgroundColor="{StaticResource Tertiary}"
-                                    StrokeShape="RoundRectangle 3"
-                                    StrokeThickness="0" />
-
-                                <!--  details  -->
-                                <Grid
-                                    Grid.Column="1"
-                                    Padding="14"
-                                    ColumnDefinitions="68,*,Auto"
-                                    ColumnSpacing="14"
-                                    VerticalOptions="Center">
-
-                                    <Border
-                                        Grid.Column="0"
-                                        BackgroundColor="#D2F0E9"
-                                        HeightRequest="64"
-                                        StrokeShape="RoundRectangle 32"
-                                        StrokeThickness="0"
-                                        VerticalOptions="Center"
-                                        WidthRequest="64">
-
-                                        <Image
-                                            HeightRequest="50"
-                                            Source="bjj.png"
-                                            WidthRequest="40" />
-
-                                    </Border>
-
-                                    <!--  Activity information  -->
-                                    <VerticalStackLayout
-                                        Grid.Column="1"
-                                        Spacing="6"
-                                        VerticalOptions="Center">
-
-                                        <Label
-                                            FontAttributes="Bold"
-                                            FontSize="17"
-                                            Text="BJJ Training"
-                                            TextColor="#075456" />
-
-                                        <Label
-                                            FontSize="14"
-                                            Text="BJJ | 1 hr | 500 kcal"
-                                            TextColor="#68858B" />
-
-                                    </VerticalStackLayout>
-
-                                    <!--  View details date  -->
-                                    <Label
-                                        Grid.Column="2"
-                                        FontAttributes="Bold"
-                                        FontSize="10"
-                                        HorizontalOptions="Center"
-                                        Text="17/10/2026"
-                                        TextColor="#68858B"
-                                        VerticalOptions="Center" />
-                                </Grid>
-                            </Grid>
-                        </Border>
-                        <Border
-                            Padding="0"
-                            BackgroundColor="White"
-                            Stroke="#DDEFEF"
-                            StrokeShape="RoundRectangle 18"
-                            StrokeThickness="1.5">
-
-                            <Grid ColumnDefinitions="6,*">
-
-
-                                <Border
-                                    Grid.Column="0"
-                                    BackgroundColor="{StaticResource Primary}"
-                                    StrokeShape="RoundRectangle 3"
-                                    StrokeThickness="0" />
-
-                                <!--  details  -->
-                                <Grid
-                                    Grid.Column="1"
-                                    Padding="14"
-                                    ColumnDefinitions="68,*,Auto"
-                                    ColumnSpacing="14"
-                                    VerticalOptions="Center">
-
-                                    <Border
-                                        Grid.Column="0"
-                                        BackgroundColor="#D2F0E9"
-                                        HeightRequest="64"
-                                        StrokeShape="RoundRectangle 32"
-                                        StrokeThickness="0"
-                                        VerticalOptions="Center"
-                                        WidthRequest="64">
-
-                                        <Image
-                                            HeightRequest="50"
-                                            Source="swim.png"
-                                            WidthRequest="40" />
-
-                                    </Border>
-
-                                    <!--  Activity information  -->
-                                    <VerticalStackLayout
-                                        Grid.Column="1"
-                                        Spacing="6"
-                                        VerticalOptions="Center">
-
-                                        <Label
-                                            FontAttributes="Bold"
-                                            FontSize="17"
-                                            Text="Swimming Session"
-                                            TextColor="#075456" />
-
-                                        <Label
-                                            FontSize="14"
-                                            Text="Swim | 1 hr 15 mins | 600 kcal"
-                                            TextColor="#68858B" />
-
-
-                                    </VerticalStackLayout>
-                                    <!--  View details date  -->
-                                    <Label
-                                        Grid.Column="2"
-                                        FontAttributes="Bold"
-                                        FontSize="10"
-                                        HorizontalOptions="Center"
-                                        Text="16/10/2026"
-                                        TextColor="#68858B"
-                                        VerticalOptions="Center" />
-                                </Grid>
-                            </Grid>
-                        </Border>
-
+                        </BindableLayout.ItemTemplate>
 
                     </VerticalStackLayout>
-                </Grid>
+
+                </VerticalStackLayout>
 
             </VerticalStackLayout>
         </ScrollView>

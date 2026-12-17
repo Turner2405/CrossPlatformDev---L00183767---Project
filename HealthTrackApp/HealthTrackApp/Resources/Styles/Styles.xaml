@@ -167,7 +167,6 @@
             </VisualStateGroupList>
         </Setter>
     </Style>
-
     <Style TargetType="ImageButton">
         <Setter Property="Opacity" Value="1" />
         <Setter Property="BorderColor" Value="Transparent" />
@@ -488,5 +487,382 @@
         <Setter Property="UnselectedTabColor" Value="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray950}}" />
         <Setter Property="SelectedTabColor" Value="{AppThemeBinding Light={StaticResource Gray950}, Dark={StaticResource Gray200}}" />
     </Style>
+    <Style
+        x:Key="GoalCard"
+        BasedOn="{StaticResource Card}"
+        TargetType="Border">
+
+        <Setter Property="Padding" Value="18" />
+
+        <Style.Triggers>
+
+            <DataTrigger
+                Binding="{Binding Goal.MeasurementTypeId}"
+                TargetType="Border"
+                Value="3">
+
+                <Setter Property="BackgroundColor" Value="{StaticResource Secondary}" />
+
+            </DataTrigger>
+
+            <DataTrigger
+                Binding="{Binding Goal.MeasurementTypeId}"
+                TargetType="Border"
+                Value="6">
+
+                <Setter Property="BackgroundColor" Value="{StaticResource WaterBackground}" />
+
+            </DataTrigger>
+
+            <DataTrigger
+                Binding="{Binding Goal.MeasurementTypeId}"
+                TargetType="Border"
+                Value="8">
+
+                <Setter Property="BackgroundColor" Value="{StaticResource CaloriesBackground}" />
+
+            </DataTrigger>
+
+            <DataTrigger
+                Binding="{Binding Goal.MeasurementTypeId}"
+                TargetType="Border"
+                Value="5">
+
+                <Setter Property="BackgroundColor" Value="{StaticResource SleepBackground}" />
+
+            </DataTrigger>
+
+        </Style.Triggers>
+
+    </Style>
+
+    <Style
+        x:Key="GoalCardTitle"
+        BasedOn="{StaticResource SectionTitle}"
+        TargetType="Label">
+
+        <Setter Property="TextColor" Value="{StaticResource PrimaryDarkText}" />
+
+        <Setter Property="VerticalOptions" Value="Center" />
+
+        <Style.Triggers>
+
+            <DataTrigger
+                Binding="{Binding Goal.MeasurementTypeId}"
+                TargetType="Label"
+                Value="5">
+
+                <Setter Property="TextColor" Value="{StaticResource SleepText}" />
+
+            </DataTrigger>
+
+            <DataTrigger
+                Binding="{Binding Goal.MeasurementTypeId}"
+                TargetType="Label"
+                Value="6">
+
+                <Setter Property="TextColor" Value="{StaticResource WaterText}" />
+
+            </DataTrigger>
+
+            <DataTrigger
+                Binding="{Binding Goal.MeasurementTypeId}"
+                TargetType="Label"
+                Value="7">
+
+                <Setter Property="TextColor" Value="{StaticResource ActivityText}" />
+
+            </DataTrigger>
+
+            <DataTrigger
+                Binding="{Binding Goal.MeasurementTypeId}"
+                TargetType="Label"
+                Value="8">
+
+                <Setter Property="TextColor" Value="{StaticResource CaloriesText}" />
+
+            </DataTrigger>
+
+        </Style.Triggers>
+
+    </Style>
+
+    <Style x:Key="GoalCardIcon" TargetType="Image">
+
+        <Setter Property="HeightRequest" Value="28" />
+        <Setter Property="WidthRequest" Value="28" />
+        <Setter Property="IsVisible" Value="False" />
+
+        <Style.Triggers>
+            <DataTrigger
+                Binding="{Binding Goal.MeasurementTypeId}"
+                TargetType="Image"
+                Value="1">
+
+                <Setter Property="Source" Value="weight.png" />
+                <Setter Property="IsVisible" Value="True" />
+
+            </DataTrigger>
+            <DataTrigger
+                Binding="{Binding Goal.MeasurementTypeId}"
+                TargetType="Image"
+                Value="3">
+
+                <Setter Property="Source" Value="footprints.png" />
+                <Setter Property="IsVisible" Value="True" />
+
+            </DataTrigger>
+            <DataTrigger
+                Binding="{Binding Goal.MeasurementTypeId}"
+                TargetType="Image"
+                Value="6">
+
+                <Setter Property="Source" Value="water.png" />
+                <Setter Property="IsVisible" Value="True" />
+
+            </DataTrigger>
+            <DataTrigger
+                Binding="{Binding Goal.MeasurementTypeId}"
+                TargetType="Image"
+                Value="5">
+
+                <Setter Property="Source" Value="moon.png" />
+                <Setter Property="IsVisible" Value="True" />
+
+            </DataTrigger>
+
+            <DataTrigger
+                Binding="{Binding Goal.MeasurementTypeId}"
+                TargetType="Image"
+                Value="7">
+
+                <Setter Property="Source" Value="workout.png" />
+                <Setter Property="IsVisible" Value="True" />
+
+            </DataTrigger>
+
+            <DataTrigger
+                Binding="{Binding Goal.MeasurementTypeId}"
+                TargetType="Image"
+                Value="8">
+
+                <Setter Property="Source" Value="flameorange.png" />
+                <Setter Property="IsVisible" Value="True" />
+
+            </DataTrigger>
+
+        </Style.Triggers>
+
+    </Style>
+
+    <Style x:Key="GoalCardTarget" TargetType="Label">
+
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="FontSize" Value="20" />
+
+        <Setter Property="TextColor" Value="{StaticResource PrimaryDarkText}" />
+
+        <Style.Triggers>
+
+            <DataTrigger
+                Binding="{Binding Goal.MeasurementTypeId}"
+                TargetType="Label"
+                Value="6">
+
+                <Setter Property="TextColor" Value="{StaticResource WaterText}" />
+
+            </DataTrigger>
+
+            <DataTrigger
+                Binding="{Binding Goal.MeasurementTypeId}"
+                TargetType="Label"
+                Value="8">
+
+                <Setter Property="TextColor" Value="{StaticResource CaloriesText}" />
+
+            </DataTrigger>
+
+            <DataTrigger
+                Binding="{Binding Goal.MeasurementTypeId}"
+                TargetType="Label"
+                Value="5">
+
+                <Setter Property="TextColor" Value="{StaticResource SleepText}" />
+
+            </DataTrigger>
+
+            <DataTrigger
+                Binding="{Binding Goal.MeasurementTypeId}"
+                TargetType="Label"
+                Value="7">
+
+                <Setter Property="TextColor" Value="{StaticResource ActivityText}" />
+
+            </DataTrigger>
+
+        </Style.Triggers>
+
+    </Style>
+
+    <Style x:Key="GoalProgressBar" TargetType="ProgressBar">
+
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="HeightRequest" Value="10" />
+
+        <Setter Property="ProgressColor" Value="{StaticResource Primary}" />
+
+        <Style.Triggers>
+
+            <DataTrigger
+                Binding="{Binding Goal.MeasurementTypeId}"
+                TargetType="ProgressBar"
+                Value="3">
+
+                <Setter Property="ProgressColor" Value="{StaticResource Primary}" />
+
+            </DataTrigger>
+
+            <DataTrigger
+                Binding="{Binding Goal.MeasurementTypeId}"
+                TargetType="ProgressBar"
+                Value="5">
+
+                <Setter Property="ProgressColor" Value="{StaticResource SleepText}" />
+
+            </DataTrigger>
+
+            <DataTrigger
+                Binding="{Binding Goal.MeasurementTypeId}"
+                TargetType="ProgressBar"
+                Value="6">
+
+                <Setter Property="ProgressColor" Value="{StaticResource WaterText}" />
+
+            </DataTrigger>
+
+            <DataTrigger
+                Binding="{Binding Goal.MeasurementTypeId}"
+                TargetType="ProgressBar"
+                Value="7">
+
+                <Setter Property="ProgressColor" Value="{StaticResource ActivityText}" />
+
+            </DataTrigger>
+
+            <DataTrigger
+                Binding="{Binding Goal.MeasurementTypeId}"
+                TargetType="ProgressBar"
+                Value="8">
+
+                <Setter Property="ProgressColor" Value="{StaticResource CaloriesText}" />
+
+            </DataTrigger>
+
+        </Style.Triggers>
+
+    </Style>
+
+    <Style
+        x:Key="GoalCardEditButton"
+        BasedOn="{StaticResource SecondaryButton}"
+        TargetType="Button">
+
+        <Style.Triggers>
+
+            <DataTrigger
+                Binding="{Binding FullWidthEditButton}"
+                TargetType="Button"
+                Value="True">
+
+                <Setter Property="Grid.ColumnSpan" Value="2" />
+
+            </DataTrigger>
+
+            <DataTrigger
+                Binding="{Binding Goal.MeasurementTypeId}"
+                TargetType="Button"
+                Value="3">
+
+                <Setter Property="BackgroundColor" Value="{StaticResource PrimaryDark}" />
+
+                <Setter Property="TextColor" Value="{StaticResource White}" />
+
+            </DataTrigger>
+
+            <DataTrigger
+                Binding="{Binding Goal.MeasurementTypeId}"
+                TargetType="Button"
+                Value="5">
+
+                <Setter Property="BackgroundColor" Value="{StaticResource SleepText}" />
+
+                <Setter Property="TextColor" Value="{StaticResource White}" />
+
+            </DataTrigger>
+            <DataTrigger
+                Binding="{Binding Goal.MeasurementTypeId}"
+                TargetType="Button"
+                Value="6">
+
+                <Setter Property="BackgroundColor" Value="{StaticResource WaterText}" />
+
+                <Setter Property="TextColor" Value="{StaticResource White}" />
+
+            </DataTrigger>
+            <DataTrigger
+                Binding="{Binding Goal.MeasurementTypeId}"
+                TargetType="Button"
+                Value="7">
+
+                <Setter Property="BackgroundColor" Value="{StaticResource ActivityText}" />
+
+                <Setter Property="TextColor" Value="{StaticResource White}" />
+
+            </DataTrigger>
+            <DataTrigger
+                Binding="{Binding Goal.MeasurementTypeId}"
+                TargetType="Button"
+                Value="8">
+
+                <Setter Property="BackgroundColor" Value="{StaticResource CaloriesText}" />
+
+                <Setter Property="TextColor" Value="{StaticResource White}" />
+
+            </DataTrigger>
+
+
+        </Style.Triggers>
+
+    </Style>
+    <!--<Style
+        x:Key="GoalCardLogButton"
+        BasedOn="{StaticResource SecondaryButton}"
+        TargetType="Button">
+
+        <Style.Triggers>
+
+            <DataTrigger
+                Binding="{Binding IsFixedGoal}"
+                TargetType="Button"
+                Value="True">
+
+                <Setter Property="Grid.ColumnSpan" Value="2" />
+
+            </DataTrigger>
+
+            <DataTrigger
+                Binding="{Binding Goal.MeasurementTypeId}"
+                TargetType="Button"
+                Value="3">
+
+                <Setter Property="BackgroundColor" Value="{StaticResource PrimaryDark}" />
+
+                <Setter Property="TextColor" Value="{StaticResource White}" />
+
+            </DataTrigger>
+
+        </Style.Triggers>
+
+    </Style>-->
 
 </ResourceDictionary>

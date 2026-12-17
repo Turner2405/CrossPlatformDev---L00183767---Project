@@ -30,6 +30,32 @@ namespace HealthTrackApp.Services
 
             return await db.GetActivitiesAsync(profile.Id);
         }
+        public async Task<List<Goal>> GetGoalsAsync()
+        {
+            var profile = await db.GetProfileAsync();
+
+            if (profile == null)
+            {
+                return new List<Goal>();
+            }
+
+            return await db.GetGoalsAsync(profile.Id);
+        }
+        public async Task<List<HealthMeasurement>> GetMeasurementsAsync()
+        {
+            var user = await db.GetProfileAsync();
+
+            if (user == null)
+            {
+                return new List<HealthMeasurement>();
+            }
+
+            return await db.GetMeasurementsAsync(user.Id);
+        }
+        public async Task<UserProfile?> GetProfileAsync()
+        {
+            return await db.GetProfileAsync();
+        }
         public async Task<int> SaveActivityAsync(int activityTypeId, int durationMinutes, double caloriesBurned, DateTime date)
         {
             if (activityTypeId < 1 || activityTypeId > 10)
@@ -84,9 +110,28 @@ namespace HealthTrackApp.Services
 
             return await db.SaveMeasurementAsync(measurement);
         }
+        public async Task<int> SaveGoalAsync(Goal goal)
+        { 
+            if (goal.TargetValue <= 0 || !double.IsFinite(goal.TargetValue))
+            {
+                throw new ArgumentException("Please enter a valid target value.");
+            }
+            var user = await db.GetProfileAsync();
+            if(user == null)
+            {
+                throw new InvalidOperationException("No user profile found.");
+            }
+            goal.UserId = user.Id;
+            return await db.SaveGoalAsync(goal);
+        }
+          
         public async Task<int> DeleteActivityAsync(Activity activity)
         {
             return await db.DeleteActivityAsync(activity);
+        }
+        public async Task<int> DeleteGoalAsync(Goal goal)
+        {
+            return await db.DeleteGoalAsync(goal);
         }
     }
 }

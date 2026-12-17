@@ -11,7 +11,7 @@
 
             <!--  Daily Report title  -->
             <VerticalStackLayout Spacing="4">
-                <Label Style="{StaticResource PageTitle}" Text="Good Morning Ryan!" />
+                <Label Style="{StaticResource PageTitle}" Text="{Binding Greeting}" />
                 <Label Style="{StaticResource Description}" Text="Here is your daily report." />
             </VerticalStackLayout>
 
@@ -65,18 +65,18 @@
                             <Label
                                 FontSize="26"
                                 Style="{StaticResource SectionTitle}"
-                                Text="7,240" />
+                                Text="{Binding StepsText}" />
                             <Label
                                 FontSize="12"
                                 Style="{StaticResource Description}"
-                                Text="out of 10,000" />
+                                Text="{Binding StepsGoalText}" />
                         </VerticalStackLayout>
 
                         <ProgressBar
                             Grid.Row="1"
                             Grid.ColumnSpan="2"
                             HeightRequest="8"
-                            Progress="0.724"
+                            Progress="{Binding StepsProgress}"
                             ProgressColor="{StaticResource Primary}" />
                     </Grid>
                 </Border>
@@ -124,7 +124,7 @@
                             <Label
                                 FontSize="26"
                                 Style="{StaticResource SectionTitle}"
-                                Text="1,000" />
+                                Text="{Binding CaloriesText}" />
                             <Label
                                 FontSize="12"
                                 Style="{StaticResource Description}"
@@ -135,7 +135,8 @@
                             Grid.Row="1"
                             Grid.ColumnSpan="2"
                             HeightRequest="8"
-                            Progress="0.5"
+                            IsVisible="{Binding HasCaloriesGoal}"
+                            Progress="{Binding CaloriesProgress}"
                             ProgressColor="{StaticResource CaloriesText}" />
                     </Grid>
                 </Border>
@@ -184,18 +185,18 @@
                             <Label
                                 FontSize="26"
                                 Style="{StaticResource SectionTitle}"
-                                Text="7hrs" />
+                                Text="{Binding SleepHours}" />
                             <Label
                                 FontSize="12"
                                 Style="{StaticResource Description}"
-                                Text="45 mins" />
+                                Text="{Binding SleepMinutes}" />
                         </VerticalStackLayout>
 
                         <ProgressBar
                             Grid.Row="1"
                             Grid.ColumnSpan="2"
                             HeightRequest="8"
-                            Progress="0.96875"
+                            Progress="{Binding SleepProgress}"
                             ProgressColor="{StaticResource SleepText}" />
                     </Grid>
                 </Border>
@@ -243,7 +244,7 @@
                             <Label
                                 FontSize="26"
                                 Style="{StaticResource SectionTitle}"
-                                Text="65" />
+                                Text="68" />
                             <Label
                                 FontSize="12"
                                 Style="{StaticResource Description}"
@@ -349,114 +350,100 @@
                     Text="Activity log  ›" />
             </Grid>
 
-            <!--  Each activity will be in a list and added  -->
-            <Border Padding="0" Style="{StaticResource Card}">
-                <Border.GestureRecognizers>
-                    <TapGestureRecognizer Tapped="OnActivityClicked" />
-                </Border.GestureRecognizers>
-                <Grid ColumnDefinitions="5,*">
-                    <BoxView BackgroundColor="{StaticResource Tertiary}" />
-                    <!--  details  -->
-                    <Grid
-                        Grid.Column="1"
-                        Padding="10"
-                        ColumnDefinitions="Auto,*,Auto"
-                        ColumnSpacing="10">
-                        <Grid
-                            HeightRequest="48"
-                            VerticalOptions="Center"
-                            WidthRequest="48">
-                            <BoxView BackgroundColor="{StaticResource LightTeal}" CornerRadius="24" />
-                            <Image
-                                Aspect="AspectFit"
-                                HeightRequest="32"
-                                HorizontalOptions="Center"
-                                Source="walk.png"
-                                VerticalOptions="Center"
-                                WidthRequest="32" />
-                        </Grid>
-                        <!--  Activity information  -->
-                        <VerticalStackLayout
-                            Grid.Column="1"
-                            Spacing="3"
-                            VerticalOptions="Center">
-                            <Label
-                                FontSize="16"
-                                Style="{StaticResource SectionTitle}"
-                                Text="Morning walk" />
-                            <Label
-                                FontSize="12"
-                                Style="{StaticResource Description}"
-                                Text="Walk | 30 minutes | 350 kcal" />
-                            <!--  View details date  -->
-                            <Label
-                                FontSize="11"
-                                Style="{StaticResource Description}"
-                                Text="19/10/2026" />
-                        </VerticalStackLayout>
-                        <Label
-                            Grid.Column="2"
-                            FontSize="24"
-                            Style="{StaticResource SectionTitle}"
-                            Text="›"
-                            VerticalOptions="Center" />
-                    </Grid>
-                </Grid>
-            </Border>
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding RecentActivities}" Spacing="12">
 
-            <Border Padding="0" Style="{StaticResource Card}">
-                <Border.GestureRecognizers>
-                    <TapGestureRecognizer Tapped="OnActivityClicked" />
-                </Border.GestureRecognizers>
-                <Grid ColumnDefinitions="5,*">
-                    <BoxView BackgroundColor="{StaticResource Primary}" />
-                    <!--  details  -->
-                    <Grid
-                        Grid.Column="1"
-                        Padding="10"
-                        ColumnDefinitions="Auto,*,Auto"
-                        ColumnSpacing="10">
-                        <Grid
-                            HeightRequest="48"
-                            VerticalOptions="Center"
-                            WidthRequest="48">
-                            <BoxView BackgroundColor="{StaticResource LightTeal}" CornerRadius="24" />
-                            <Image
-                                Aspect="AspectFit"
-                                HeightRequest="32"
-                                HorizontalOptions="Center"
-                                Source="bjj.png"
-                                VerticalOptions="Center"
-                                WidthRequest="32" />
-                        </Grid>
-                        <!--  Activity information  -->
-                        <VerticalStackLayout
-                            Grid.Column="1"
-                            Spacing="3"
-                            VerticalOptions="Center">
-                            <Label
-                                FontSize="16"
-                                Style="{StaticResource SectionTitle}"
-                                Text="BJJ Training" />
-                            <Label
-                                FontSize="12"
-                                Style="{StaticResource Description}"
-                                Text="BJJ | 1 hr 30 minutes | 800 kcal" />
-                            <!--  View details date  -->
-                            <Label
-                                FontSize="11"
-                                Style="{StaticResource Description}"
-                                Text="18/10/2026" />
-                        </VerticalStackLayout>
-                        <Label
-                            Grid.Column="2"
-                            FontSize="24"
-                            Style="{StaticResource SectionTitle}"
-                            Text="›"
-                            VerticalOptions="Center" />
-                    </Grid>
-                </Grid>
-            </Border>
+                <BindableLayout.ItemTemplate>
+
+                    <DataTemplate>
+
+                        <Border Padding="0" Style="{StaticResource Card}">
+
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnActivityClicked" />
+                            </Border.GestureRecognizers>
+
+                            <Grid ColumnDefinitions="5,*">
+
+                                <BoxView BackgroundColor="{StaticResource Primary}">
+
+                                    <BoxView.Triggers>
+
+                                        <DataTrigger
+                                            Binding="{Binding IsSport}"
+                                            TargetType="BoxView"
+                                            Value="True">
+
+                                            <Setter Property="BackgroundColor" Value="{StaticResource Tertiary}" />
+
+                                        </DataTrigger>
+
+                                    </BoxView.Triggers>
+
+                                </BoxView>
+
+                                <Grid
+                                    Grid.Column="1"
+                                    Padding="10"
+                                    ColumnDefinitions="Auto,*,Auto"
+                                    ColumnSpacing="10">
+
+                                    <Grid
+                                        HeightRequest="48"
+                                        VerticalOptions="Center"
+                                        WidthRequest="48">
+
+                                        <BoxView BackgroundColor="{StaticResource LightTeal}" CornerRadius="24" />
+
+                                        <Image
+                                            Aspect="AspectFit"
+                                            HeightRequest="32"
+                                            HorizontalOptions="Center"
+                                            Source="{Binding Icon}"
+                                            VerticalOptions="Center"
+                                            WidthRequest="32" />
+
+                                    </Grid>
+
+                                    <VerticalStackLayout
+                                        Grid.Column="1"
+                                        Spacing="3"
+                                        VerticalOptions="Center">
+
+                                        <Label
+                                            FontSize="16"
+                                            Style="{StaticResource SectionTitle}"
+                                            Text="{Binding Name}" />
+
+                                        <Label
+                                            FontSize="12"
+                                            Style="{StaticResource Description}"
+                                            Text="{Binding Details}" />
+
+                                        <Label
+                                            FontSize="11"
+                                            Style="{StaticResource Description}"
+                                            Text="{Binding Activity.RecordedAt, StringFormat='{0:dd/MM/yyyy}'}" />
+
+                                    </VerticalStackLayout>
+
+                                    <Label
+                                        Grid.Column="2"
+                                        FontSize="24"
+                                        Style="{StaticResource SectionTitle}"
+                                        Text="›"
+                                        VerticalOptions="Center" />
+
+                                </Grid>
+
+                            </Grid>
+
+                        </Border>
+
+                    </DataTemplate>
+
+                </BindableLayout.ItemTemplate>
+
+            </VerticalStackLayout>
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

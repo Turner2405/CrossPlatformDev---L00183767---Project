@@ -94,6 +94,9 @@
 	  <Compile Update="Popups\LogActivtyPopup.xaml.cs">
 	    <DependentUpon>LogActivtyPopup.xaml</DependentUpon>
 	  </Compile>
+	  <Compile Update="Popups\GoalPopup.xaml.cs">
+	    <DependentUpon>GoalPopup.xaml</DependentUpon>
+	  </Compile>
 	</ItemGroup>
 
 	<ItemGroup>
@@ -122,6 +125,9 @@
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="Popups\LogActivtyPopup.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Popups\GoalPopup.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	</ItemGroup>

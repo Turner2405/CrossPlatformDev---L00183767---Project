@@ -1,9 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using HealthTrackApp.Services;
-using System;
 using HealthTrackApp.Models;
-using Bumptech.Glide.Manager;
-using Java.Time.Temporal;
 
 namespace HealthTrackApp.ViewModels
 {
@@ -82,7 +79,7 @@ namespace HealthTrackApp.ViewModels
 
             public string Unit => Goal.MeasurementTypeId switch
             {
-                1 => "kg",
+                1 => UnitPreferences.WeightUnit,
                 2 => "cm",
                 3 => "steps",
                 4 => "BPM",
@@ -94,9 +91,16 @@ namespace HealthTrackApp.ViewModels
             };
 
             public string TargetText =>
-                CurrentValue.HasValue 
-                ? $"{CurrentValue.Value:#,0.##} / {Goal.TargetValue:#,0.##} {Unit}" 
-                : $"Target: {Goal.TargetValue:#,0.##} {Unit}";
+                CurrentValue.HasValue
+                    ? $"{DisplayValue(CurrentValue.Value):#,0.##} / {DisplayValue(Goal.TargetValue):#,0.##} {Unit}"
+                    : $"Target: {DisplayValue(Goal.TargetValue):#,0.##} {Unit}";
+
+            private double DisplayValue(double value)
+            {
+                return Goal.MeasurementTypeId == 1
+                    ? UnitPreferences.ConvertWeight(value)
+                    : value;
+            }
         }
         private DateTime GetStartDate(GoalPeriod period)
         {
@@ -109,7 +113,7 @@ namespace HealthTrackApp.ViewModels
                 _ => today
             };
         }
-
+        
 
         private double? CalculateCurrentValue(Goal goal, List<HealthMeasurement> measurements, List<Activity> activities)
         {

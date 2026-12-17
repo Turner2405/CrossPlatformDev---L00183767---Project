@@ -162,7 +162,7 @@
                             Grid.Column="1"
                             FontAttributes="Bold"
                             FontSize="15"
-                            Text="{Binding Weight, StringFormat='{0} kg'}"
+                            Text="{Binding WeightWithUnit}"
                             TextColor="{StaticResource SecondaryDarkText}" />
                     </VerticalStackLayout>
 

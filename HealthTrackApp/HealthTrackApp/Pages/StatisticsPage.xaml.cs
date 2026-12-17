@@ -1,13 +1,31 @@
+using HealthTrackApp.ViewModels;
 namespace HealthTrackApp.Pages;
 
 public partial class StatisticsPage : ContentPage
 {
-	public StatisticsPage()
+    private readonly StatisticsViewModel _viewModel = new();
+    private StatisticsPeriod selectedPeriod = StatisticsPeriod.Week;   
+    public StatisticsPage()
 	{
 		InitializeComponent();
+        BindingContext = _viewModel;
+    }
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+        await RefreshStatisticsAsync();
+    }
 
-        StepsChart.Drawable = new StepsChartDrawable();
-	}
+    private async Task RefreshStatisticsAsync()
+    {
+        await _viewModel.LoadStatisticsAsync(selectedPeriod);
+
+        StepsChart.Drawable = new StepsChartDrawable(
+            _viewModel.ChartLabels,
+            _viewModel.ChartValues);
+
+        StepsChart.Invalidate();
+    }
     private async void OnBackClicked(object sender, EventArgs e)
     {
         await Shell.Current.GoToAsync("..");
@@ -44,27 +62,31 @@ public partial class StatisticsPage : ContentPage
         }
     }
 
-    private void OnWeekButtonClicked(object sender, EventArgs e)
+    private async void OnWeekButtonClicked(object sender, EventArgs e)
     {
+        selectedPeriod = StatisticsPeriod.Week;
         SetActiveButton(WeekButton);
-        //StepsChart.Drawable = new StepsChartDrawable(); // Update chart for week
+        await RefreshStatisticsAsync();
     }
 
-    private void OnMonthButtonClicked(object sender, EventArgs e)
+    private async void OnMonthButtonClicked(object sender, EventArgs e)
     {
+        selectedPeriod = StatisticsPeriod.Month;
         SetActiveButton(MonthButton);
-        //StepsChart.Drawable = new StepsChartDrawable(); // Update chart for month
+        await RefreshStatisticsAsync();
     }
 
-    private void OnYearButtonClicked(object sender, EventArgs e)
+    private async void OnYearButtonClicked(object sender, EventArgs e)
     {
+        selectedPeriod = StatisticsPeriod.Year;
         SetActiveButton(YearButton);
-        //StepsChart.Drawable = new StepsChartDrawable(); // Update chart for year
+        await RefreshStatisticsAsync();
     }
 
-    private void OnAllTimeButtonClicked(object sender, EventArgs e)
+    private async void OnAllTimeButtonClicked(object sender, EventArgs e)
     {
+        selectedPeriod = StatisticsPeriod.AllTime;
         SetActiveButton(AllTimeButton);
-        //StepsChart.Drawable = new StepsChartDrawable(); // Update chart for all time
+        await RefreshStatisticsAsync();
     }
 }

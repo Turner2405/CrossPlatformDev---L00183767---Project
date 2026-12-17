@@ -1,12 +1,15 @@
-﻿namespace HealthTrackApp
+﻿
+namespace HealthTrackApp
 {
     using HealthTrackApp.Pages;
 
     public partial class AppShell : Shell
     {
+
         public AppShell()
         {
             InitializeComponent();
+
 
             Routing.RegisterRoute(
                 nameof(ProfilePage),

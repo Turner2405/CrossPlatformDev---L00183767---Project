@@ -116,12 +116,12 @@
                         <Label
                             FontAttributes="Bold"
                             FontSize="18"
-                            Text="Daily Steps"
+                            Text="{Binding ChartTitle}"
                             TextColor="{StaticResource PrimaryDarkText}" />
 
                         <Label
                             FontSize="13"
-                            Text="Steps taken each day"
+                            Text="{Binding ChartDescription}"
                             TextColor="{StaticResource SecondaryDarkText}" />
 
                         <GraphicsView
@@ -136,7 +136,7 @@
                     Grid.Row="1"
                     FontAttributes="Bold"
                     FontSize="21"
-                    Text="Weekly Summary"
+                    Text="Steps Summary"
                     TextColor="{StaticResource PrimaryDark}" />
 
                 <Grid
@@ -168,12 +168,12 @@
                             <Label
                                 FontAttributes="Bold"
                                 FontSize="24"
-                                Text="82,000"
+                                Text="{Binding TotalSteps}"
                                 TextColor="{StaticResource PrimaryDark}" />
 
                             <Label
                                 FontSize="12"
-                                Text="This week"
+                                Text="{Binding PeriodDescription}"
                                 TextColor="{StaticResource SecondaryDarkText}" />
 
                         </VerticalStackLayout>
@@ -203,12 +203,12 @@
                             <Label
                                 FontAttributes="Bold"
                                 FontSize="24"
-                                Text="11,714"
+                                Text="{Binding DailyAverage}"
                                 TextColor="{StaticResource PrimaryDark}" />
 
                             <Label
                                 FontSize="12"
-                                Text="Steps per day"
+                                Text="Per Logged Day"
                                 TextColor="{StaticResource SecondaryDarkText}" />
 
                         </VerticalStackLayout>
@@ -228,17 +228,17 @@
                         <Label
                             FontAttributes="Bold"
                             FontSize="18"
-                            Text="Weekly Insight"
+                            Text="Activity Insight"
                             TextColor="{StaticResource PrimaryDark}" />
 
                         <Label
                             FontAttributes="Bold"
                             FontSize="14"
-                            Text="Your most active day was Monday!"
+                            Text="{Binding MostActiveDay}"
                             TextColor="{StaticResource PrimaryDark}" />
                         <Label
                             FontSize="14"
-                            Text="You achieved your goal average of 10,000 steps for the week!"
+                            Text="{Binding GoalInsight}"
                             TextColor="{StaticResource PrimaryDark}" />
 
                     </VerticalStackLayout>

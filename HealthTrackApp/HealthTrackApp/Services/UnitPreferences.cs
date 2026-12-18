@@ -15,8 +15,7 @@ public static class UnitPreferences
 
     public static double ConvertWeight(double kilograms)
     {
-        return WeightUnitIndex == 1
-            ? kilograms * 2.20462262
-            : kilograms;
+        return HealthCalculations.ConvertWeight(
+            kilograms, WeightUnitIndex == 1);
     }
 }

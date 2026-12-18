@@ -69,10 +69,8 @@ namespace HealthTrackApp.ViewModels
 
             public string LogButtonText => Goal.MeasurementTypeId == 3 ? "Log Steps" : "Log Water";
             public double Progress =>
-                Goal.TargetValue > 0
-                    ? Math.Clamp(
-                        CurrentValue.GetValueOrDefault() / Goal.TargetValue, 0, 1)
-                    : 0;
+                     HealthCalculations.CalculateGoalProgress(
+                         CurrentValue, Goal.TargetValue);
 
             public string ProgressPercentage =>
                 CurrentValue.HasValue ? $"{Progress:P0}" : "Unavailable";

@@ -1,3 +1,6 @@
 <Solution>
-  <Project Path="HealthTrackApp/HealthTrackApp.csproj" />
+  <Project Path="HealthTrackApp.Tests/HealthTrackApp.Tests.csproj" Id="b8d2d796-cfda-4bc6-8e62-636c5f0fae40" />
+  <Project Path="HealthTrackApp/HealthTrackApp.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
 </Solution>

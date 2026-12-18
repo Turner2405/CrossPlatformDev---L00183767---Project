@@ -108,7 +108,10 @@ namespace HealthTrackApp.ViewModels
                 return new MeasurementLogDisplay
                 {
                     Measurement = m,
-                    Change = previous == null ? null : m.Value - previous.Value
+                    Change = previous == null
+                                        ? null
+                                        : HealthCalculations.CalculateMeasurementChange(
+                                            m.Value, previous.Value)
                 };
             }).ToList();
 

@@ -33,15 +33,15 @@ namespace HealthTrackApp.ViewModels
             double heightValue = 0;
             double weightValue = 0;
 
-            if (hasHeight && (!double.TryParse(Height, out heightValue) ||
-                !double.IsFinite(heightValue) || heightValue <= 0))
+            if (hasHeight && !HealthCalculations.TryParsePositiveValue(
+                 Height, out heightValue))
             {
                 Message = "Enter a valid height.";
                 return false;
             }
 
-            if (hasWeight && (!double.TryParse(Weight, out weightValue) ||
-                !double.IsFinite(weightValue) || weightValue <= 0))
+            if (hasWeight && !HealthCalculations.TryParsePositiveValue(
+                Weight, out weightValue))
             {
                 Message = "Enter a valid weight.";
                 return false;

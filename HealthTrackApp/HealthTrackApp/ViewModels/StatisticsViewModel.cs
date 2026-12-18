@@ -67,11 +67,11 @@ public partial class StatisticsViewModel : ObservableObject
             .Where(m => m.RecordedAt.Date >= startDate)
             .ToList();
 
-        double total = filtered.Sum(m => m.Value);
+        double total = HealthCalculations.CalculateTotalSteps(
+                filtered.Select(m => m.Value));
 
-        double average = filtered.Count > 0
-            ? filtered.Average(m => m.Value)
-            : 0;
+        double average = HealthCalculations.CalculateAverageSteps(
+                filtered.Select(m => m.Value));
 
         TotalSteps = $"{total:N0}";
 

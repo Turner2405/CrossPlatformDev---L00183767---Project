@@ -37,11 +37,14 @@ namespace HealthTrackApp.ViewModels
 
             if (sleep.Count > 0)
             {
-                int minutes = (int)Math.Round(
-                    sleep.Average(m => m.Value) * 60);
+                double average = HealthCalculations.CalculateAverageSleep(
+                    sleep.Select(m => m.Value));
 
-                AverageHours = (minutes / 60).ToString();
-                AverageMinutes = (minutes % 60).ToString("00");
+                int totalMinutes =
+                    HealthCalculations.CalculateSleepMinutes(average);
+
+                AverageHours = (totalMinutes / 60).ToString();
+                AverageMinutes = (totalMinutes % 60).ToString("00");
             }
             else
             {
